@@ -139,12 +139,16 @@ def main() -> int:
                           ("answer_tex", answer_tex_json), ("old", old_json)):
         (TEXTS / f"{name}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    # 讲义原件 PDF（两份：G20269901 集合/函数，G20269902 椭圆/概率）
+    # 讲义原件 PDF（四份：集合/函数、椭圆/概率、导数、数列）
     lec_specs = [
         ("G20269901", "演示讲义一　集合与函数定义域（虚构演示内容）",
-         ["双基梳理：集合的表示与运算、函数定义域的求法。", "巩固新知：900001。"], [questions[0]]),
+         ["双基梳理：集合的表示与运算、函数定义域的求法。", "巩固新知：000001、000004。"], [questions[0], questions[3]]),
         ("G20269902", "演示讲义二　椭圆基础与概率初步（虚构演示内容）",
-         ["双基梳理：椭圆的标准方程与焦点；二项分布与数学期望。", "巩固新知：900002、900003。"], [questions[1], questions[2]]),
+         ["双基梳理：椭圆的标准方程与焦点；二项分布与数学期望。", "巩固新知：000002、000003。"], [questions[1], questions[2]]),
+        ("G20269903", "演示讲义三　导数及其应用（虚构演示内容）",
+         ["双基梳理：导数的几何意义、含参单调性讨论。", "巩固新知：000007。"], [questions[6]]),
+        ("G20269904", "演示讲义四　数列基础（虚构演示内容）",
+         ["双基梳理：等差数列通项与前 n 项和。", "巩固新知：000006。"], [questions[5]]),
     ]
     for lid, title, sections, qs in lec_specs:
         doc = HEAD + "\\textbf{" + title + "}\n\n"
@@ -160,10 +164,12 @@ def main() -> int:
 
     # 使用记录班级总表（生产格式：班名,题号,日期）
     usage_rows = ["班名,题号,日期"]
-    usage_rows.append("演示班2099,900001,2099-06-10")
-    usage_rows.append("演示班2099,900002,2099-06-10")
-    usage_rows.append("演示班2099,900003,2099-06-17")
-    usage_rows.append("演示班2100,900001,2100-03-12")
+    usage_rows.append("演示班2099,000001,2099-06-10")
+    usage_rows.append("演示班2099,000002,2099-06-10")
+    usage_rows.append("演示班2099,000003,2099-06-17")
+    usage_rows.append("演示班2099,000007,2099-06-24")
+    usage_rows.append("演示班2100,000001,2100-03-12")
+    usage_rows.append("演示班2100,000012,2100-04-15")
     (USAGE_DIR / "使用记录_班级总表.csv").write_text("\n".join(usage_rows) + "\n", encoding="utf-8-sig")
 
     # 教学目标 CSV（与 demo_seed 写入 goal 表同源）

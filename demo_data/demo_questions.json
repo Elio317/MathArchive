@@ -1,93 +1,173 @@
 {
-  "meta": {
-    "type": "demo_questions",
-    "note": "三道原创示例题，由 DeepSeek 独立撰写，非真实题库内容；仅用于 MathArchive 公开演示库。题号按统一演示题号约定取 900001-900003。900002 现行解答经 ChatGPT 审查纠正（原解答距离公式符号错误，已修正并保留错误版本为演示勘误）。",
-    "author": "MathArchive Demo",
-    "license": "待确认（最终许可证由项目所有者决定）",
-    "demo_qids": [
-      "900001",
-      "900002",
-      "900003"
-    ]
-  },
+  "说明": "演示题库唯一事实来源：全部题目为原创虚构示例，不使用任何真实题库内容。题号采用六位通用风格编号。",
   "questions": [
     {
-      "qid": "900001",
-      "source": "原创示例",
+      "qid": "000001",
+      "source": "演示来源·单元测验",
       "difficulty": "中等",
       "topic": "集合与函数",
-      "unit_code": "D01",
-      "goal_code": "K0101",
-      "tags": [
-        "集合",
-        "函数定义域"
-      ],
-      "stem_tex": "已知集合 $A=\\{x \\mid x^2-5x+6 \\le 0\\}$，$B=\\{x \\in \\mathbb{R} \\mid 4-x \\ge 0\\}$，则 $A \\cap B$ 等于（　）",
-      "options": [
-        "$[2,3]$",
-        "$[2,4]$",
-        "$(-\\infty,2]\\cup[3,+\\infty)$",
-        "$[3,4]$"
-      ],
-      "answer": "A",
-      "solution_tex": "由 $x^2-5x+6\\le0$ 得 $(x-2)(x-3)\\le0$，即 $2\\le x\\le3$，故 $A=[2,3]$。由 $4-x\\ge0$ 得 $x\\le4$，故 $B=(-\\infty,4]$。因此 $A\\cap B=[2,3]$，选 A。",
-      "design_note": "考查集合运算与函数定义域的综合，难度贴合高考选择前段。"
+      "unit_code": "D01001B",
+      "goal_code": "K0101001B",
+      "tags": ["集合运算", "函数定义域"],
+      "stem_tex": "已知集合 $A=\\{x\\mid x^2-3x+2\\le 0\\}$，$B=\\{x\\mid y=\\sqrt{x-2}\\}$，则 $A\\cap B=$（　　）。",
+      "options": ["$[1,2]$", "$\\{2\\}$", "$[2,+\\infty)$", "$\\varnothing$"],
+      "answer": "B",
+      "solution_tex": "$A=[1,2]$，$B=[2,+\\infty)$，故 $A\\cap B=\\{2\\}$，选 B。",
+      "design_note": "集合运算+定义域交汇；勘误演示题（历史稿曾误写 B 的集合表示）。"
     },
     {
-      "qid": "900002",
-      "source": "原创示例",
+      "qid": "000002",
+      "source": "演示来源·单元测验",
       "difficulty": "中等偏上",
       "topic": "解析几何",
-      "unit_code": "D09",
-      "goal_code": "K0902",
-      "tags": [
-        "椭圆",
-        "直线与圆锥曲线"
-      ],
-      "stem_tex": "已知椭圆 $C:\\dfrac{x^2}{4}+y^2=1$ 的左焦点为 $F$，过点 $P(0,1)$ 的直线 $l$ 与 $C$ 交于 $A,B$ 两点。若 $\\triangle FAB$ 的面积为 $\\dfrac{2\\sqrt{3}}{3}$，求直线 $l$ 的斜率。",
+      "unit_code": "D09001B",
+      "goal_code": "K0902001B",
+      "tags": ["椭圆", "直线与圆锥曲线"],
+      "stem_tex": "已知椭圆 $\\dfrac{x^2}{4}+\\dfrac{y^2}{3}=1$ 的左焦点为 $F_1(-1,0)$，过 $F_1$ 作斜率为 $k$ 的直线交椭圆于 $A,B$ 两点。若弦 $AB$ 的中点的横坐标为 $-\\dfrac{1}{2}$，求 $k$ 的值。",
       "options": [],
-      "answer": "$k=\\dfrac{\\sqrt{3}\\pm\\sqrt{5}}{2}$",
-      "solution_tex": "由椭圆方程得 $a=2,b=1,c=\\sqrt{3}$，左焦点 $F(-\\sqrt{3},0)$。\\par 设 $l:y=kx+1$（过点 $P(0,1)$ 的非竖直直线），与椭圆联立得 $(1+4k^2)x^2+8kx=0$，两交点为 $(0,1)$ 与 $\\left(-\\dfrac{8k}{1+4k^2},\\dfrac{1-4k^2}{1+4k^2}\\right)$。\\par 点 $F$ 到直线 $l$（$kx-y+1=0$）的距离 $d=\\dfrac{|1-\\sqrt{3}k|}{\\sqrt{1+k^2}}$，弦长 $|AB|=\\left|\\dfrac{8k}{1+4k^2}\\right|\\sqrt{1+k^2}$。\\par 由 $S_{\\triangle FAB}=\\dfrac12 d|AB|=\\dfrac{4|k(1-\\sqrt{3}k)|}{1+4k^2}=\\dfrac{2\\sqrt{3}}{3}$。令 $t=\\sqrt{3}k$，得 $6|t(1-t)|=3+4t^2$。当 $0\\le t\\le1$ 时无实数解；其余情形 $2t^2-6t-3=0$，解得 $t=\\dfrac{3\\pm\\sqrt{15}}{2}$，故 $k=\\dfrac{\\sqrt{3}\\pm\\sqrt{5}}{2}$。\\par 另：竖直直线 $x=0$ 与椭圆交于 $(0,\\pm1)$，此时 $S_{\\triangle FAB}=\\sqrt{3}\\neq\\dfrac{2\\sqrt{3}}{3}$，不满足题意。两个斜率根均已代回面积公式验证。",
-      "design_note": "考查焦点坐标、弦长与点到直线距离的综合运算；本解答经 ChatGPT 审查纠正距离公式符号错误。"
+      "answer": "$k=\\pm\\dfrac{\\sqrt{3}}{2}$",
+      "solution_tex": "设 $A(x_1,y_1)$，$B(x_2,y_2)$，直线 $y=k(x+1)$ 代入椭圆得 $(3+4k^2)x^2+8k^2x+(4k^2-12)=0$。由韦达定理 $x_1+x_2=-\\dfrac{8k^2}{3+4k^2}$。弦中点横坐标为 $\\dfrac{x_1+x_2}{2}=-\\dfrac{1}{2}$，故 $-\\dfrac{4k^2}{3+4k^2}=-\\dfrac12$，解得 $k^2=\\dfrac{3}{4}$，即 $k=\\pm\\dfrac{\\sqrt{3}}{2}$。",
+      "design_note": "点差法经典题；两个根均需代回验证（对应 verify_000002 确定性核验脚本）。"
     },
     {
-      "qid": "900003",
-      "source": "原创示例",
+      "qid": "000003",
+      "source": "演示来源·综合练习",
       "difficulty": "中等",
       "topic": "概率与统计",
-      "unit_code": "D10",
-      "goal_code": "K1003",
-      "tags": [
-        "离散型随机变量",
-        "数学期望"
-      ],
-      "stem_tex": "某市地铁早高峰期间，一节车厢内乘客使用手机阅读数学题的概率为 $p$。现有 $3$ 位互不影响的乘客，设其中使用手机阅读数学题的人数为 $X$。\\par (1) 若 $E(X)=1.2$，求 $p$；\\par (2) 在 (1) 的条件下，求 $X$ 的分布列。",
+      "unit_code": "D10001B",
+      "goal_code": "K1003001B",
+      "tags": ["分布列", "数学期望"],
+      "stem_tex": "盒中有 3 个白球、2 个红球，从中无放回地抽取 2 个球，用 $X$ 表示取到的白球个数。(1) 求 $X$ 的分布列；(2) 求 $E(X)$。",
       "options": [],
-      "answer": "(1) $p=0.4$；\\par (2) 分布列：$P(X=0)=0.216$，$P(X=1)=0.432$，$P(X=2)=0.288$，$P(X=3)=0.064$",
-      "solution_tex": "(1) 由题意 $X\\sim B(3,p)$，故 $E(X)=3p=1.2$，得 $p=0.4$。\\par (2) 分布列：$P(X=0)=0.6^3=0.216$，$P(X=1)=\\mathrm{C}_3^1\\times0.4\\times0.6^2=0.432$，$P(X=2)=\\mathrm{C}_3^2\\times0.4^2\\times0.6=0.288$，$P(X=3)=0.4^3=0.064$。",
-      "design_note": "考查二项分布模型识别与分布列书写；划分两个小题以支持失分小题定位。"
+      "answer": "(1) $P(X=0)=\\frac{1}{10}$，$P(X=1)=\\frac{3}{5}$，$P(X=2)=\\frac{3}{10}$；(2) $E(X)=\\frac{6}{5}$",
+      "solution_tex": "(1) $P(X{=}0)=\\frac{C_2^2}{C_5^2}=\\frac{1}{10}$，$P(X{=}1)=\\frac{C_3^1C_2^1}{C_5^2}=\\frac{3}{5}$，$P(X{=}2)=\\frac{C_3^2}{C_5^2}=\\frac{3}{10}$。\n(2) $E(X)=0\\times\\frac{1}{10}+1\\times\\frac{3}{5}+2\\times\\frac{3}{10}=\\frac{6}{5}$。",
+      "design_note": "超几何分布两小问；勘误演示题（历史稿 X=1 与 X=2 概率颠倒）。"
     },
     {
-      "qid": "900004",
-      "source": "原创示例",
+      "qid": "000004",
+      "source": "演示来源·单元测验",
       "difficulty": "较难",
-      "topic": "集合与函数",
-      "unit_code": "D01",
-      "goal_code": "K0102",
-      "tags": [
-        "集合与不等式",
-        "交集与空集"
-      ],
-      "stem_tex": "设不等式组 $\\begin{cases} x>0 \\\\ x\\le 3 \\end{cases}$ 的解集为 $A$，不等式组 $\\begin{cases} x>3 \\\\ x\\le 5 \\end{cases}$ 的解集为 $B$，则 $A\\cap B$ 等于（　）",
-      "options": [
-        "$\\{3\\}$",
-        "$\\varnothing$",
-        "$(0,5]$",
-        "$(0,3]$"
-      ],
-      "answer": "$\\varnothing$",
-      "solution_tex": "$A=(0,3]$，$B=(3,5]$，两区间端点 $3$ 均不含于各自集合（$A$ 含 $3$，$B$ 不含 $3$，交集无公共元素），故 $A\\cap B=\\varnothing$。",
-      "design_note": "约束边界题：交集为空；用于演示无解判定与集合语言渲染（cases 环境）。"
+      "topic": "集合与不等式",
+      "unit_code": "D01001B",
+      "goal_code": "K0102001B",
+      "tags": ["集合运算", "一元二次不等式"],
+      "stem_tex": "设集合 $M=\\{x\\mid x^2-4x+3>0\\}$，$N=\\{x\\mid x^2-ax\\le 0\\}$，若 $M\\cup N=\\mathbb{R}$ 且 $M\\cap N=\\{x\\mid 3<x\\le 4\\}$，则实数 $a$ 的取值范围是（　　）。",
+      "options": ["$a=4$", "$3\\le a\\le 4$", "$a\\ge 4$", "$3<a<4$"],
+      "answer": "A",
+      "solution_tex": "$M=(-\\infty,1)\\cup(3,+\\infty)$。由 $M\\cap N=(3,4]$ 知 $4\\in N$ 且 $1\\notin N$ 附近的 $N$ 上界为 4；$N$ 为区间 $[0,a]$（$a>0$）或 $[a,0]$。检验得 $a=4$ 时 $N=[0,4]$，满足两条件，选 A。",
+      "design_note": "含参集合交汇，训练端点归属讨论。"
+    },
+    {
+      "qid": "000005",
+      "source": "演示来源·单元测验",
+      "difficulty": "中等",
+      "topic": "三角函数",
+      "unit_code": "D05001B",
+      "goal_code": "K0502001B",
+      "tags": ["三角恒等变换", "函数值域"],
+      "stem_tex": "函数 $f(x)=\\sin^2 x+\\sqrt{3}\\sin x\\cos x$ 在区间 $\\left[\\dfrac{\\pi}{4},\\dfrac{\\pi}{2}\\right]$ 上的最大值是（　　）。",
+      "options": ["$\\dfrac{3}{2}$", "$\\sqrt{2}$", "$1$", "$\\dfrac{\\sqrt{3}+1}{2}$"],
+      "answer": "A",
+      "solution_tex": "$f(x)=\\dfrac{1-\\cos 2x}{2}+\\dfrac{\\sqrt3}{2}\\sin 2x=\\dfrac12+\\sin\\left(2x-\\dfrac{\\pi}{6}\\right)$。当 $x\\in\\left[\\dfrac{\\pi}{4},\\dfrac{\\pi}{2}\\right]$ 时 $2x-\\dfrac{\\pi}{6}\\in\\left[\\dfrac{\\pi}{3},\\dfrac{5\\pi}{6}\\right]$，正弦最大值为 1，故 $f_{\\max}=\\dfrac32$，选 A。",
+      "design_note": "降幂公式+辅助角；闭区间最值训练。"
+    },
+    {
+      "qid": "000006",
+      "source": "演示来源·综合练习",
+      "difficulty": "中等",
+      "topic": "数列",
+      "unit_code": "D06001B",
+      "goal_code": "K0601001B",
+      "tags": ["等差数列", "前n项和"],
+      "stem_tex": "已知等差数列 $\\{a_n\\}$ 的前 $n$ 项和为 $S_n$，且 $a_3=5$，$S_6=42$，则 $a_1=$＿＿＿＿。",
+      "options": [],
+      "answer": "$a_1=-3$",
+      "solution_tex": "设公差为 $d$。由 $a_3=a_1+2d=5$，$S_6=6a_1+15d=42$ 得 $2a_1+5d=14$。联立 $a_1+2d=5$ 与 $2a_1+5d=14$ 解得 $d=4$，$a_1=-3$。检验：$a_3=-3+8=5$ ✓，$S_6=6\\times(-3)+15\\times4=-18+60=42$ ✓。",
+      "design_note": "等差数列基本量（首项+公差）联立求解。"
+    },
+    {
+      "qid": "000007",
+      "source": "演示来源·综合练习",
+      "difficulty": "中等偏上",
+      "topic": "导数及其应用",
+      "unit_code": "D03001B",
+      "goal_code": "K0302001B",
+      "tags": ["导数", "函数单调性"],
+      "stem_tex": "已知函数 $f(x)=\\ln x-ax^2+(2-a)x$，其中 $a>0$。若 $f(x)$ 在区间 $[1,+\\infty)$ 上单调递减，求实数 $a$ 的取值范围。",
+      "options": [],
+      "answer": "$a\\ge 1$",
+      "solution_tex": "$f'(x)=\\dfrac1x-2ax+2-a$。需 $f'(x)\\le0$ 对 $x\\ge1$ 恒成立，即 $a(2x+1)\\ge\\dfrac1x+2$，等价于 $a\\ge\\dfrac{\\frac1x+2}{2x+1}$。令 $g(x)=\\dfrac{\\frac1x+2}{2x+1}$，$g(x)$ 在 $[1,+\\infty)$ 上单调递减，故 $g(x)_{\\max}=g(1)=\\dfrac{3}{3}=1$，所以 $a\\ge1$。",
+      "design_note": "含参单调性；分离参数+函数最值。"
+    },
+    {
+      "qid": "000008",
+      "source": "演示来源·单元测验",
+      "difficulty": "中等",
+      "topic": "立体几何",
+      "unit_code": "D08001B",
+      "goal_code": "K0801001B",
+      "tags": ["空间几何体", "体积"],
+      "stem_tex": "正四棱锥的底面边长为 2，侧棱与底面所成角为 $45^\\circ$，则其体积为（　　）。",
+      "options": ["$\\dfrac{4\\sqrt{2}}{3}$", "$\\dfrac{2\\sqrt{2}}{3}$", "$\\dfrac{4}{3}$", "$2\\sqrt{2}$"],
+      "answer": "A",
+      "solution_tex": "底面中心到顶点距离 $=\\sqrt{2}$（半对角线），侧棱与底面成 $45^\\circ$ 得高 $h=\\sqrt2\\tan45^\\circ=\\sqrt2$。$V=\\dfrac13S_{\\text{底}}h=\\dfrac13\\times4\\times\\sqrt2=\\dfrac{4\\sqrt2}{3}$，选 A。",
+      "design_note": "线面角求高；体积公式。"
+    },
+    {
+      "qid": "000009",
+      "source": "演示来源·综合练习",
+      "difficulty": "中等",
+      "topic": "概率与统计",
+      "unit_code": "D10001B",
+      "goal_code": "K1004001B",
+      "tags": ["条件概率", "全概率公式"],
+      "stem_tex": "某工厂有甲、乙两条生产线，产量之比为 $3:2$，次品率分别为 $2\\%$ 与 $4\\%$。现从产品中任取一件恰为次品，则该次品来自甲生产线的概率为（　　）。",
+      "options": ["$\\dfrac{3}{7}$", "$\\dfrac{3}{5}$", "$\\dfrac{2}{5}$", "$\\dfrac{4}{7}$"],
+      "answer": "A",
+      "solution_tex": "设事件 $A$=来自甲，$B$=次品。$P(A)=\\dfrac35$，$P(B|A)=0.02$，$P(B|\\bar A)=0.04$。$P(B)=\\dfrac35\\times0.02+\\dfrac25\\times0.04=\\dfrac{0.06+0.08}{5}=0.028$。$P(A|B)=\\dfrac{P(A)P(B|A)}{P(B)}=\\dfrac{0.012}{0.028}=\\dfrac37$，选 A。",
+      "design_note": "贝叶斯公式经典情境。"
+    },
+    {
+      "qid": "000010",
+      "source": "演示来源·单元测验",
+      "difficulty": "基础",
+      "topic": "平面向量",
+      "unit_code": "D04001B",
+      "goal_code": "K0401001B",
+      "tags": ["向量数量积", "向量夹角"],
+      "stem_tex": "已知向量 $\\vec a=(1,2)$，$\\vec b=(2,t)$，若 $\\vec a\\perp\\vec b$，则 $t=$（　　）。",
+      "options": ["$-1$", "$1$", "$-4$", "$4$"],
+      "answer": "A",
+      "solution_tex": "垂直当且仅当数量积为零：$1\\times2+2t=0$，得 $t=-1$，选 A。",
+      "design_note": "垂直条件基础题。"
+    },
+    {
+      "qid": "000011",
+      "source": "演示来源·综合练习",
+      "difficulty": "中等",
+      "topic": "不等式",
+      "unit_code": "D02001B",
+      "goal_code": "K0202001B",
+      "tags": ["基本不等式", "最值"],
+      "stem_tex": "已知 $x>0$，$y>0$，且 $\\dfrac1x+\\dfrac4y=1$，则 $x+y$ 的最小值为＿＿＿＿。",
+      "options": [],
+      "answer": "9",
+      "solution_tex": "$x+y=(x+y)\\left(\\dfrac1x+\\dfrac4y\\right)=5+\\dfrac{y}{x}+\\dfrac{4x}{y}\\ge5+2\\sqrt{4}=9$，当 $\\dfrac{y}{x}=\\dfrac{4x}{y}$ 即 $y=2x$ 时取等。由 $\\dfrac1x+\\dfrac4{2x}=1$ 得 $x=3$，$y=6$。故最小值为 9。",
+      "design_note": "\"1 的代换\"经典题。"
+    },
+    {
+      "qid": "000012",
+      "source": "演示来源·综合练习",
+      "difficulty": "中等偏上",
+      "topic": "解析几何",
+      "unit_code": "D09001B",
+      "goal_code": "K0904001B",
+      "tags": ["抛物线", "直线与圆锥曲线"],
+      "stem_tex": "已知抛物线 $C:y^2=4x$ 的焦点为 $F$，过 $F$ 且斜率为 $k$ 的直线与 $C$ 交于 $A,B$ 两点，若 $|AB|=8$，求 $k$ 的值。",
+      "options": [],
+      "answer": "$k=\\pm 1$",
+      "solution_tex": "$F(1,0)$，设直线 $x=my+1$（$m=\\dfrac1k$，$k\\ne0$），代入得 $y^2-4my-4=0$。$|AB|=\\sqrt{1+m^2}\\cdot\\sqrt{(4m)^2+16}=\\sqrt{1+m^2}\\cdot4\\sqrt{m^2+1}=4(1+m^2)=8$，得 $m^2=1$，故 $k=\\pm1$。",
+      "design_note": "焦点弦长公式推导。"
     }
   ]
 }

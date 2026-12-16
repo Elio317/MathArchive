@@ -9,7 +9,8 @@ import json
 import sqlite3
 from pathlib import Path
 
-DEMO_QIDS = {"900001", "900002", "900003", "900004"}
+DEMO_QIDS = {"000001", "000002", "000003", "000004", "000005", "000006",
+             "000007", "000008", "000009", "000010", "000011", "000012"}
 
 REQUIRED_COVERAGE = (
     "material_class",

@@ -1,4 +1,4 @@
-/* Measurements in PDF points. TeX 10pt is 9.96264 PDF points. */
+﻿/* Measurements in PDF points. TeX 10pt is 9.96264 PDF points. */
 window.KJDocument = class {
   constructor(title, scale, math, watermark) {
     this.title=title;
@@ -41,7 +41,7 @@ window.KJDocument = class {
   newPage(){this.pdf.addPage();this.pageBackground();this.y=72;}
   ensure(height){if(this.y+height>778 && this.y>72)this.newPage();}
   face(ch,bold=false) {
-    return /^[\x20-\x7e–—]$/.test(ch)?(bold?"LMRoman12-Bold":"LMRoman10-Regular"):(bold?"SimHei":"STZhongsong");
+    return /^[\x20-\x7e–—]$/.test(ch)?(bold?"LMRoman12-Bold":"LMRoman10-Regular"):(bold?"NotoSansCJKsc":"NotoSerifCJKsc");
   }
   runs(text,bold){
     const runs=[];

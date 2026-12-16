@@ -626,7 +626,7 @@ def detail(c,p):
     if goals:out+='<article><b>教学目标</b>'+''.join('<p>'+e(u)+' · '+e(c)+'　'+e(d)+'</p>' for u,c,d in goals)+'</article>'
     for v,kind in c.execute('select version_no,kind from question_version where qid=? order by version_no',(q,)):
         out+='<p>'+link('对照历史档案 · '+kind,view='compare',qid=q,version=v)+'</p>'
-    notes={'900001':'（演示勘误）历史旧稿曾把集合 B 写为 {x | y=√(x-4)}，与现行题干不符，已按现行版修正。','900002':'（演示勘误）历史旧稿曾将左焦点误写为右焦点坐标，本版已改正，仅作勘误展示。','900003':'（演示勘误）历史旧稿分布列中 X=1 与 X=2 的概率曾颠倒，现行解答已勘正。'}
+    notes={'000001':'（演示勘误）历史旧稿曾把集合 B 写为 {x | y=√(x-4)}，与现行题干不符，已按现行版修正。','000002':'（演示勘误）历史旧稿曾将左焦点误写为右焦点坐标，本版已改正，仅作勘误展示。','000003':'（演示勘误）历史旧稿分布列中 X=1 与 X=2 的概率曾颠倒，现行解答已勘正。'}
     return select_button(q)+out+('<article>独立审计勘误　'+notes[q]+'</article>' if q in notes else '')
 def lecture_original(lecture):
     """解析讲义原件 PDF：直接文件 → 数据库/讲义原件 → 讲义原件对应.json（并入其他 G 文件时返回起始页）。"""
@@ -873,7 +873,8 @@ def _warm_pdf_cache():
         import pdf_engine_data
         started=time.time()
         with closing(connect()) as c:
-            pdf_engine_data.build_payload(c,'000001')
+            first = c.execute("select qid from question order by qid limit 1").fetchone()
+            pdf_engine_data.build_payload(c, first[0] if first else '')
         print('pdf-bank 预热完成',round(time.time()-started,1),'秒',flush=True)
     except Exception as ex:
         print('pdf-bank 预热失败：',repr(ex),flush=True)
@@ -891,7 +892,7 @@ def _warm_offline_live():
         print('offline-live 预热完成',round(time.time()-started,1),'秒',flush=True)
     except Exception as ex:
         print('offline-live 预热失败：',repr(ex),flush=True)
-offline_serve.init(ROOT/'独立HTML')
+offline_serve.init(ROOT/'独立网页')
 try:
     import offline_live, offline_serve as _os
     _os.set_live_builder('tags', offline_live.build_tags)

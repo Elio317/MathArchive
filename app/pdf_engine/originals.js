@@ -29,8 +29,8 @@ window.KJOriginals=(()=>{
     if(meta){
       result.setTitle(meta.title||"数学练习");
       result.setSubject("题库数据版本:"+(meta.db_mtime||"未知")+" 表达式:"+(meta.expression||""));
-      result.setCreator("数学题库（演示版）");
-      result.setProducer("数学题库（演示版） PDF 引擎");
+      result.setCreator("MathArchive");
+      result.setProducer("MathArchive PDF 引擎");
     }
     if(!placements.length)return new Blob([await result.save({objectsPerTick:150})],{type:"application/pdf"});
     const pages=result.getPages(),groups=new Map();

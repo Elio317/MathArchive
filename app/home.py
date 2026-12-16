@@ -10,7 +10,7 @@ def home(connection, link):
     sources = connection.execute("select count(distinct source) from question").fetchone()[0]
     usage = connection.execute("select count(*) from usage_record").fetchone()[0]
     losses = connection.execute("select count(*) from student_record where is_loss=1").fetchone()[0]
-    content = '<section class="welcome"><h1>数学题库（演示版）</h1><form action="/" role="search"><input type="hidden" name="view" value="search"><input name="q" aria-label="题号或关键词" placeholder="输入题号、题干或原文关键词"><button>搜索题库</button></form>'
+    content = '<section class="welcome"><h1>MathArchive 演示题库</h1><form action="/" role="search"><input type="hidden" name="view" value="search"><input name="q" aria-label="题号或关键词" placeholder="输入题号、题干或原文关键词"><button>搜索题库</button></form>'
     content += f'<p>当前收录 <b>{count:,}</b> 道题目，<b>{lectures:,}</b> 份讲义。</p></section>'
     stat_cards = [
         ("题目总量", f"{count:,}"),

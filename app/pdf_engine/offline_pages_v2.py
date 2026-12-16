@@ -14,11 +14,6 @@ import json
 from pathlib import Path
 import re
 
-try:
-    import fitz
-except ImportError:
-    fitz = None
-
 DATA = Path(__file__).resolve().parents[1]
 PROJECT = DATA.parent.parent
 PAGES = PROJECT / "独立网页"
@@ -83,6 +78,7 @@ def export_runtime():
                 parts.append(block("stream-" + key, base64.b64encode(chunk).decode("ascii")))
         rest.extend(raw[cursor:]); recipes[book] = recipe
         parts.append(block("original-" + book, base64.b64encode(gzip.compress(bytes(rest), compresslevel=3, mtime=0)).decode("ascii")))
+    import fitz
     grouped = {}
     for q, fields in supplements.items():
         if "解答或提示" in fields:
@@ -90,8 +86,6 @@ def export_runtime():
             grouped.setdefault(book, []).append((q, solution_pages[0][0]))
     ai = {}
     for book, entries in grouped.items():
-        if fitz is None:
-            raise RuntimeError("需要 PyMuPDF（可选开发依赖）重建原版PDF页面；已发布产物不依赖它")
         with fitz.open(paths[book] / (book + ".pdf")) as doc:
             for q, first in entries:
                 prefix = doc[first].get_text()[:200]

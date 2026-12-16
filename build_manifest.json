@@ -1,6 +1,6 @@
 {
- "build_id": "20261216_192305",
- "built_at": "2026-12-16T19:23:05",
+ "build_id": "20261216_212600",
+ "built_at": "2026-12-16T21:26:00",
  "profile": {
   "product_name": "MathArchive",
   "demo_slogan": "面向数学题库管理的本地自托管演示系统",
@@ -15,8 +15,8 @@
  "files": [
   {
    "path": ".gitignore",
-   "sha256": "b134211e13528c9b64ecf52deb4f18c2b0a87022f2939bc2fbd143264a8b3377",
-   "size": 726
+   "sha256": "e22050c8bcf192df97d4cb591341ba21c39aa0e9f9905f183f8605dc425ce025",
+   "size": 977
   },
   {
    "path": "AGENTS.md",
@@ -50,8 +50,8 @@
   },
   {
    "path": "THIRD_PARTY_LICENSES.md",
-   "sha256": "397c7a414a63eacf345b3da71ab0d9ecca6a87742d8a711c6cf756bdade257a9",
-   "size": 5136
+   "sha256": "621fb5ecb907dadb0333fa6f09b409dd805e99c7b8660a47885b65bc9c4b4efd",
+   "size": 5480
   },
   {
    "path": "THIRD_PARTY_NOTICES.md",
@@ -70,13 +70,13 @@
   },
   {
    "path": "题库检索.html",
-   "sha256": "a422308376c71b980331a850a18ca5d72fd84127e2d653e86669315f10aa2da3",
-   "size": 2306257
+   "sha256": "490b49670700a0cdecf800e4151edce22013f720bae9d4ac87cfc69d0d6b146a",
+   "size": 1946762
   },
   {
    "path": "app/app.py",
-   "sha256": "66889e02286f395b5c8dced52289e4cd7a23921f5822382ca52249e95884fac7",
-   "size": 38630
+   "sha256": "84ac069b53b09a461d250499e6fb00a32f03ad1935990b9170e33ce6cfcf2764",
+   "size": 69860
   },
   {
    "path": "app/archives.py",
@@ -95,8 +95,8 @@
   },
   {
    "path": "app/home.py",
-   "sha256": "e9d5507af5e75207a46ff5e35e6f463147415f9a05b967d86ccea1eafadd92f5",
-   "size": 6643
+   "sha256": "6beeb823484bac5f8fda297eaf6cfe7b3fb059b696fd345e727d3b7cfa118500",
+   "size": 6734
   },
   {
    "path": "app/import_local.py",
@@ -149,14 +149,24 @@
    "size": 1979
   },
   {
+   "path": "app/offline_live.py",
+   "sha256": "ecc26e0d41eaff4663061416c2d95701fd791ceceecf0d7eeaf233e4f249320a",
+   "size": 54510
+  },
+  {
+   "path": "app/offline_serve.py",
+   "sha256": "ba50f8745c174bf559e30f6971ad25970a80e057e4a5361306449ac0ba753eb8",
+   "size": 16963
+  },
+  {
    "path": "app/paper.js",
-   "sha256": "62087b19938f6dce773bbc55ba050a662b59869a98851e39a560830f8a5d5aeb",
-   "size": 4502
+   "sha256": "be00a4cc2e59e731276337ea4aa4d65d694a89293d822b15e1ae2df8217be851",
+   "size": 4644
   },
   {
    "path": "app/pdf_engine_data.py",
-   "sha256": "76e77106a79d7b09498a0efcc88c7c3614f791b9aa3efd97c7795d0027a3b9b8",
-   "size": 26565
+   "sha256": "a3f5a6ec59969d2e14d3a8b3045b8794c7c84e02c4434b3daca2bf4986020bad",
+   "size": 26689
   },
   {
    "path": "app/relations.py",
@@ -285,38 +295,38 @@
   },
   {
    "path": "独立网页/manifest.json",
-   "sha256": "92eb7b62d7d5c99266408a783ed87b9595b308b6375dacbd54f97db6f2f6588a",
+   "sha256": "70e40b9b8cb44987aef1c1dd0655338cd509cfefa0fb59e5a2aaea5e0e3ac556",
    "size": 388
   },
   {
    "path": "独立网页/PDF导出.html",
-   "sha256": "a72a138ab22f16ee59ff9aa64ccf4073e255dd7356bb225441d8e0237a13e775",
-   "size": 1809551
+   "sha256": "a7f94b8fec48e7638501af05a34b99df50eecad32f33ff5a7d42ad38d8a96e7c",
+   "size": 1450056
   },
   {
    "path": "独立网页/学生错题.html",
-   "sha256": "4673c12e6bfdeb2ed687a9088b2060e808201e1759d5af3caa6d2b866dcf2e64",
-   "size": 1833686
+   "sha256": "1d3912055e849ccdb50c4368b33ceb47a93240fbd56e47fe3febb93488df0478",
+   "size": 1474191
   },
   {
    "path": "独立网页/教学目标.html",
-   "sha256": "eb87b656bc5b312f418294f71f179f249daf21ff7bfd88f69be7f530d606df09",
-   "size": 2111502
+   "sha256": "3b50406d2566a3b95da3a2a464d8401cdf7f1c07128e8f51e4a857e47ca59e18",
+   "size": 1752007
   },
   {
    "path": "独立网页/来源索引.html",
-   "sha256": "e1b510da460e939effae66dc3dea54279f5b269061ed852e0f1b5ad36746d19d",
-   "size": 1830811
+   "sha256": "7a5d9e007c25bb92225cd87e4ca7e3a76f8d43eb16f158d2582e0d6204869510",
+   "size": 1471316
   },
   {
    "path": "独立网页/标签字典.html",
-   "sha256": "46f6e0795ea4c51341ed76e67ad9bd3b2c095e2bb1584ff87e91d3a2db93ad1c",
-   "size": 1837146
+   "sha256": "9be7b3cf8174944a0c9bde4a318470e4a9ede44280ac0d8a6b4da9a5803ed9f7",
+   "size": 1477651
   },
   {
    "path": "独立网页/讲义索引.html",
-   "sha256": "09a90b40d932382b6f9107d03b86b574f51c35760c7a490b1ada80f15b51aeb8",
-   "size": 1834831
+   "sha256": "4965ee4459441cb8aa1cf93c41c4e41b569f54e5c94aa01e6f22e6f3e1d3b6fc",
+   "size": 1475336
   },
   {
    "path": "项目资料/题库题目分类/无标签_题号列表.txt",
@@ -465,8 +475,8 @@
   },
   {
    "path": "项目资料/题库题目分类/PDF导出/export.js",
-   "sha256": "bb4aa46d781edf6c112117e2daaeb2ad128a839d89009e0b7e7eeb75e86398b8",
-   "size": 21052
+   "sha256": "1fdbece9b97840eaf62f237f8a4ebb416e5bef0a353838badaad0a9394d4d36b",
+   "size": 22067
   },
   {
    "path": "项目资料/题库题目分类/PDF导出/form.css",
@@ -490,8 +500,8 @@
   },
   {
    "path": "项目资料/题库题目分类/PDF导出/pdf.js",
-   "sha256": "f61548ae685098a4f483da3e6ee140d90a7a4f5da0d355c6a4bcba3f2af944be",
-   "size": 11984
+   "sha256": "a53387c69b77fe43e628360abdfd1bb25ef27210a87f9e2dbe9ce75fda04e562",
+   "size": 11970
   },
   {
    "path": "项目资料/题库题目分类/PDF导出/unpack.js",
@@ -600,8 +610,8 @@
   },
   {
    "path": "项目资料/题库题目分类/PDF导出/资料/字体.js",
-   "sha256": "e3801f4e88fbe5eb597ee21f58fa95e97b3f4105fa1eb742f0e7e006586920f4",
-   "size": 567398
+   "sha256": "ae2436cb68d70580a3c7a495b94c51f629bc82ecb4c1541dc7f1806bd070ab86",
+   "size": 207298
   },
   {
    "path": "kernel/migrations/README.md",
@@ -625,8 +635,8 @@
   },
   {
    "path": "app/config/defaults.json",
-   "sha256": "e0b2ce79e7874086a90e60a8261070add750a09b7609a6aad1df40c62ddd679b",
-   "size": 1233
+   "sha256": "e37d05673e7762c5efa6627950afd9e35323c060f0f77f5c2909f7203d96f2b0",
+   "size": 1263
   },
   {
    "path": "app/config/loader.py",
@@ -655,13 +665,13 @@
   },
   {
    "path": "app/database/facts.sqlite",
-   "sha256": "3101ee9289b9fa4bb2aef1d9106e705739c671d0147c4f6eec9893fc96323ae2",
+   "sha256": "2bee88f40c2e322be59cd6f1b43f4763e984b705cc56f82cbae05087be1f097b",
    "size": 262144
   },
   {
    "path": "app/pdf_engine/export.js",
-   "sha256": "bb4aa46d781edf6c112117e2daaeb2ad128a839d89009e0b7e7eeb75e86398b8",
-   "size": 21052
+   "sha256": "1fdbece9b97840eaf62f237f8a4ebb416e5bef0a353838badaad0a9394d4d36b",
+   "size": 22067
   },
   {
    "path": "app/pdf_engine/form.css",
@@ -670,13 +680,13 @@
   },
   {
    "path": "app/pdf_engine/form.js",
-   "sha256": "94cc20857b80a86f9dafb59fedbd38a6441858ccaf51d6dd379db71bf1eafa8c",
-   "size": 2875
+   "sha256": "0d20ed943aa5f19998544a1bd2021bd5251076530896cc14a9374f83879c03e1",
+   "size": 2895
   },
   {
    "path": "app/pdf_engine/live-data.js",
-   "sha256": "1f3c8c7f9ff93d7ba40eddfd77365c7048c88c93a455b0faf05efddedb01876e",
-   "size": 1759
+   "sha256": "2321989535bea98346ff762a158c5c2240d156b6d2a8e219f1fd3bd937f8de85",
+   "size": 2358
   },
   {
    "path": "app/pdf_engine/numbering.js",
@@ -685,23 +695,23 @@
   },
   {
    "path": "app/pdf_engine/offline_pages_v2.py",
-   "sha256": "9c10ca119330cad4989af644f7faac26cec90887a724ca0b57052bb568282f89",
-   "size": 7551
+   "sha256": "f8d1fc4ae885fa748805d293ae11d5a0684eda2cca7ed698534f268ec45a1a42",
+   "size": 7360
   },
   {
    "path": "app/pdf_engine/originals.js",
-   "sha256": "14a72e01739f9221e0b2abd6f617e610e851088f396a70e542ad126516c16c80",
-   "size": 2668
+   "sha256": "e90b7a00d6702c0901b9c3e611484f223d7f46da9c8628415329bc220096a6e6",
+   "size": 2692
   },
   {
    "path": "app/pdf_engine/pdf.js",
-   "sha256": "f61548ae685098a4f483da3e6ee140d90a7a4f5da0d355c6a4bcba3f2af944be",
-   "size": 11984
+   "sha256": "e971b887c0b7334753024ce13c037c2ab75048907a368a27dcaf25541abad412",
+   "size": 11983
   },
   {
    "path": "app/pdf_engine/导出表单.html.in",
-   "sha256": "85bbf779a2d2aa551b202d5f5fb1ad137ed78dd1de082bf35f479924e8191fd7",
-   "size": 1806
+   "sha256": "c048be22f77fd87be467564060c47905d195c696b1c18629b2b1ebcd6803b79b",
+   "size": 1850
   },
   {
    "path": "app/pdf_engine/排版设置.html.in",
@@ -710,8 +720,8 @@
   },
   {
    "path": "app/__pycache__/app.cpython-314.pyc",
-   "sha256": "8fab4d3cb28923988ca51513716b756e2a019598ead23d09381a784ca9638274",
-   "size": 63246
+   "sha256": "f3d0bb686f2927c531c74441ca866464de6515646ff7ba08609ec08673b947ab",
+   "size": 111055
   },
   {
    "path": "app/__pycache__/kjenv.cpython-314.pyc",
@@ -734,9 +744,19 @@
    "size": 1944
   },
   {
+   "path": "app/__pycache__/offline_live.cpython-314.pyc",
+   "sha256": "7e0e9b10f12d9ee2062ed5ffbaef624c3a3abbd53ddcf05a34d9b5668ee2cf0d",
+   "size": 87832
+  },
+  {
+   "path": "app/__pycache__/offline_serve.cpython-314.pyc",
+   "sha256": "50c824fde0fbd74b05a84799581df9eb201979f2e353babe3dc7bae4e086bf7e",
+   "size": 20194
+  },
+  {
    "path": "app/__pycache__/pdf_engine_data.cpython-314.pyc",
-   "sha256": "4f1964f063f5e690df05b7991bdac57a653b016a4de70b301c85b4aee5b51a37",
-   "size": 44023
+   "sha256": "6b431cf86975e2f87bbdcfd780936c90a0791a8f9f6bdb4840b3784bf003ba7d",
+   "size": 44197
   },
   {
    "path": "app/研究成果/现行版本.json",
@@ -874,6 +894,16 @@
    "size": 272537
   },
   {
+   "path": "app/src/vendor/fonts/APACHE-2.0.txt",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "size": 11358
+  },
+  {
+   "path": "app/src/vendor/fonts/DroidSansFallbackFull.ttf",
+   "sha256": "2392015530438bafc48edfc4aee6d9de2387f627a6134d8ab3dfcc99d21c8240",
+   "size": 4033576
+  },
+  {
    "path": "app/src/vendor/fonts/NotoSansCJKsc-Regular.otf",
    "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
    "size": 16437364
@@ -890,8 +920,8 @@
   },
   {
    "path": "app/src/generators/question_category/pdf_gen/print_assets.py",
-   "sha256": "65b699064988c79024bfa99255360ab6008d98dddae4861fb79b844d380c033f",
-   "size": 3671
+   "sha256": "91054491bb43b3baffda861cbc2fea199b3467a7c48b08a9d3fe7ee70fe139be",
+   "size": 3655
   },
   {
    "path": "app/src/generators/question_category/使用记录/使用记录_班级总表.csv",
@@ -920,23 +950,13 @@
   },
   {
    "path": "app/src/generators/question_category/pdf_gen/__pycache__/print_assets.cpython-314.pyc",
-   "sha256": "035e8fa9a66e9e485c7cabae98fb6c694bb355764b1f8ed89926925f3c1a570b",
-   "size": 6716
+   "sha256": "d1626bbec42f7681e14597d9fb70328355b2324d8a981de06bfe6ede380b7258",
+   "size": 6662
   },
   {
    "path": "app/pdf_engine/vendor/jspdf-4.2.0.umd.min.js",
    "sha256": "db83fc811c81a9c9c218f1787ba52fc9b4d0d0fbe51184ce3a4a4f8a7ba9a091",
    "size": 420068
-  },
-  {
-   "path": "app/pdf_engine/vendor/jspdf-LICENSE.txt",
-   "sha256": "dc388ec35ff463288cdde3588a36fd4ed12a45deff053243b37309acc9ef583b",
-   "size": 1142
-  },
-  {
-   "path": "app/pdf_engine/vendor/pdf-lib-LICENSE.txt",
-   "sha256": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb",
-   "size": 1070
   },
   {
    "path": "app/pdf_engine/vendor/pdf-lib.min.js",

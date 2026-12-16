@@ -7,15 +7,16 @@
 
 | 字体 | 用途 | 许可证 | 随附文件 |
 |---|---|---|---|
-| Noto Serif CJK SC（思源宋体 SC） | 题库正文、题干/解答编译、PDF 引擎正文字体 | SIL Open Font License 1.1 | `app/src/vendor/fonts/NotoSerifCJKsc-Regular.otf` + `OFL.txt`（OFL 1.1 全文） |
+| Noto Serif CJK SC（思源宋体 SC） | 题库正文、题干/解答编译（xelatex 排版原件） | SIL Open Font License 1.1 | `app/src/vendor/fonts/NotoSerifCJKsc-Regular.otf` + `OFL.txt`（OFL 1.1 全文） |
 | Noto Sans CJK SC（思源黑体 SC） | 粗体/标题、统计图表文字 | SIL Open Font License 1.1 | `app/src/vendor/fonts/NotoSansCJKsc-Regular.otf` + `OFL.txt` |
+| Droid Sans Fallback（Android 开源项目） | PDF 引擎（jsPDF）正文/标签/水印文本子集（TrueType 轮廓，引擎唯一支持的嵌入格式） | Apache License 2.0 | `app/src/vendor/fonts/DroidSansFallbackFull.ttf` + `APACHE-2.0.txt`（Apache 2.0 全文） |
 | Latin Modern（LMRoman10-Regular / LMRoman12-Bold） | 公式与西文正文（TeX 运行时产出，内嵌子集随生成物分发） | GUST Font License | 见本文件第 6 节 GUST 声明；字库文件来自 TeX 发行版（外部运行时，不随仓库打包） |
 
 说明：
 - 发布物（`独立网页/*.html`、`题库检索.html`、`资料/字体.js`、原版 PDF）中内嵌的是上述字体的**子集**，
   经 fontTools 按需子集化生成（`app/src/generators/question_category/pdf_gen/print_assets.py`）。
 - 历史名称：引擎内部曾使用 `STZhongsong`/`SimHei` 键名（对应 Windows 华文中宋/黑体，不可再分发）。
-  公开发行版已全部改为 Noto 字体（键名 `NotoSerifCJKsc`/`NotoSansCJKsc`），Windows 商用字体不再进入任何发布物。
+  公开发行版已全部改为 Noto（原件排版，键名 `NotoSerifCJKsc`/`NotoSansCJKsc`）与 Droid Sans Fallback（引擎文本子集，TrueType），Windows 商用字体不再进入任何发布物。
 
 ## 2. JavaScript 库（随仓库分发）
 

@@ -38,8 +38,8 @@ function mountExportForm(form) {
     try {
       const expression=selection?.expression || get("pid").value;
       const qversion=get("qversion")?.value || window.KJ_VERSION || "current";
-      const job = Array.isArray(expression) ? KJExport.selectGroups(expression,selection.title,qversion) : KJExport.select(expression,qversion);
-      if (get("edition").value!=="teacher_sols" && KJExport.needsImages(job.items) && !KJExport.hasImages()) {get("folder").focus(); throw Error("请先选择题图文件夹。");}
+      const job = Array.isArray(expression) ? (await KJExport.selectGroups(expression,selection.title,qversion)) : (await KJExport.select(expression,qversion));
+      if (get("edition").value!=="teacher_sols" && KJExport.needsImages(job.items||[]) && !KJExport.hasImages()) {get("folder").focus(); throw Error("请先选择题图文件夹。");}
       if(selection)job.title=selection.title;
       if(titleInput.value.trim() && (selection || customized || titleInput.value!==automatic)) job.title=titleInput.value.trim();
       Object.assign(job, options(), {font:get("font").value, space:get("space").value, separate:get("separate").checked});

@@ -12,7 +12,7 @@ window.KJDocument = class {
       this.pdf.addFileToVFS(face+".ttf",bytes);
       this.pdf.addFont(face+".ttf",face,"normal");
     }
-    this.pdf.setProperties({title,creator:"数学题库（演示版）"});
+    this.pdf.setProperties({title,creator:"MathArchive"});
     this.watermark=watermark;
     this.mark=this.makeWatermark(watermark);
     this.pageBackground();
@@ -41,7 +41,7 @@ window.KJDocument = class {
   newPage(){this.pdf.addPage();this.pageBackground();this.y=72;}
   ensure(height){if(this.y+height>778 && this.y>72)this.newPage();}
   face(ch,bold=false) {
-    return /^[\x20-\x7e–—]$/.test(ch)?(bold?"LMRoman12-Bold":"LMRoman10-Regular"):(bold?"NotoSansCJKsc":"NotoSerifCJKsc");
+    return /^[\x20-\x7e–—]$/.test(ch)?(bold?"LMRoman12-Bold":"LMRoman10-Regular"):(bold?"SimHei":"STZhongsong");
   }
   runs(text,bold){
     const runs=[];
@@ -64,7 +64,7 @@ window.KJDocument = class {
         flush();
         const canvas=document.createElement("canvas");
         canvas.width=canvas.height=128;
-        const ctx=canvas.getContext("2d");ctx.font=(bold?"bold ":"")+'80px sans-serif';
+        const ctx=canvas.getContext("2d");ctx.font=(bold?"bold ":"")+'80px "Microsoft YaHei",sans-serif';
         ctx.fillText(ch,3,90);
         parts.push({canvas,width:ctx.measureText(ch).width*size/80});
       }
@@ -176,7 +176,7 @@ window.KJDocument = class {
     this.y-=3*this.scale;
   }
   /* Section title: ordinal at x=57.6 and name at x=77.5 as separate spans
-     (no 顿号), both Noto Sans CJK. pre/post control spacing before/after. */
+     (no 顿号), both SimHei. pre/post control spacing before/after. */
   section(title,{pre=8,post=10}={}){
     const size=this.body;
     this.ensure(48*this.scale);this.y+=pre*this.scale;
@@ -244,7 +244,7 @@ window.KJDocument = class {
     }
     for(let n=1;n<=count;n++){
       this.pdf.setPage(n);
-      if(n%2===1)this.text("数学题库演示版",57.6,43.5,size);
+      if(n%2===1)this.text("MathArchive 演示版",57.6,43.5,size);
       this.titleText(heading,(595.28-this.titleWidth(heading,size))/2,43.5,size,false);
       const label="– "+n+" of "+count+" –";this.text(label,537.7-this.width(label,size),43.5,size);
       this.pdf.setDrawColor(0).setLineWidth(.4).line(57.6,47.3,537.7,47.3);

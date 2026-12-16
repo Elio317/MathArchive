@@ -45,12 +45,13 @@ def font_bytes(path, chars):
 def fonts(chars):
     def lm(name):
         return subprocess.check_output(["kpsewhich", name+".otf"],text=True).strip()
-    # 公开版字体（OFL）：随仓库分发的 Noto CJK 子集源；键名为引擎内部面孔标识，
-    # 与 pdf.js face() 一致（NotoSerifCJKsc=正文宋体类、NotoSansCJKsc=粗体黑体类）。
+    # 公开版字体（OFL/Apache）：随仓库分发的 Droid Sans Fallback（TrueType glyf 轮廓，
+    # 引擎内部 jsPDF 仅支持 TrueType；Noto CJK 为 CFF 轮廓仅用于 xelatex 原件排版）。
     here = Path(__file__).resolve().parents[3] / "vendor" / "fonts"
+    droid = str(here/"DroidSansFallbackFull.ttf")
     return {name:font_bytes(path, chars) for name,path in {
-        "NotoSerifCJKsc":str(here/"NotoSerifCJKsc-Regular.otf"),
-        "NotoSansCJKsc":str(here/"NotoSansCJKsc-Regular.otf"),
+        "NotoSerifCJKsc":droid,
+        "NotoSansCJKsc":droid,
         "LMRoman10-Regular":lm("lmroman10-regular"), "LMRoman12-Bold":lm("lmroman12-bold")}.items()}
 
 

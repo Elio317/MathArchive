@@ -36,7 +36,7 @@ window.KJExport = (() => {
     controls.difficulty.onchange=()=>choices.forEach(box=>box.disabled=!controls.difficulty.checked);
     const wm=document.createElement("fieldset");
     wm.className="watermark-fields";
-    wm.innerHTML='<legend>水印</legend><label><input name="watermark" type="checkbox" checked> 添加水印</label><label>文字 <input name="watermarkText" type="text" value="MathArchive · Demo" maxlength="60"></label><label>深浅 <input name="watermarkOpacity" type="range" min="1" max="30" value="8"><output>8%</output></label>';
+    wm.innerHTML='<legend>水印</legend><label><input name="watermark" type="checkbox" checked> 添加水印</label><label>文字 <input name="watermarkText" type="text" value="MathArchive 演示版" maxlength="60"></label><label>深浅 <input name="watermarkOpacity" type="range" min="1" max="30" value="8"><output>8%</output></label>';
     container.after(wm);
     const toggle=wm.querySelector("[name=watermark]"),text=wm.querySelector("[name=watermarkText]"),opacity=wm.querySelector("input[type=range]");
     toggle.onchange=()=>{text.disabled=opacity.disabled=!toggle.checked;};
@@ -95,33 +95,44 @@ window.KJExport = (() => {
     return files?.get(name) || null;
   }
   function fetchBank(value, ver) {
-    try {
-      const xhr=new XMLHttpRequest();
-      xhr.open("GET","/pdf-bank?expression="+encodeURIComponent(value)+"&version="+encodeURIComponent(ver||window.KJ_VERSION||"current"),false);
-      xhr.send(null);
-      if(xhr.status===200){
-        const data=JSON.parse(xhr.responseText);
-        window.__KJBank=data.bank||{};
-        window.KJFonts=data.fonts||{};
-        window.__KJOriginals=data.originals||{stems:{},answers:{},aiSolutions:{}};
-        window.__KJVersions=data.versions||{};
-        window.__KJOldtexErrors=data.oldtexErrors||{};
-        bank=window.__KJBank;
-        window.__KJBANK_ERROR=null;
-      } else {
-        let msg="服务器错误 "+xhr.status;
-        try{const err=JSON.parse(xhr.responseText);if(err&&err.error)msg=err.error;}catch(e){}
-        window.__KJBANK_ERROR=msg;
-      }
-    } catch(e) { /* 离线 file:// 下同步 XHR 失败时降级到内嵌 __KJBank */ window.__KJBANK_ERROR="无法读取题库数据："+(e&&e.message||e); }
+    return new Promise((resolve) => {
+      const done = (err) => { window.__KJBANK_ERROR = err; resolve(); };
+      try {
+        const xhr=new XMLHttpRequest();
+        xhr.open("GET","/pdf-bank?expression="+encodeURIComponent(value)+"&version="+encodeURIComponent(ver||window.KJ_VERSION||"current"),true);
+        xhr.onload = () => {
+          try {
+            if(xhr.status===200){
+              const data=JSON.parse(xhr.responseText);
+              window.__KJBank=data.bank||{};
+              window.KJFonts=data.fonts||{};
+              window.__KJOriginals=data.originals||{stems:{},answers:{},aiSolutions:{}};
+              window.__KJVersions=data.versions||{};
+              window.__KJOldtexErrors=data.oldtexErrors||{};
+              bank=window.__KJBank;
+              window.__KJBANK_ERROR=null;
+            } else {
+              let msg="服务器错误 "+xhr.status;
+              try{const err=JSON.parse(xhr.responseText);if(err&&err.error)msg=err.error;}catch(e){}
+              window.__KJBANK_ERROR=msg;
+            }
+          } catch(e) { done("题库数据解析失败："+(e&&e.message||e)); return; }
+          resolve();
+        };
+        xhr.onerror = () => { done("无法连接题库服务"); resolve(); };
+        xhr.ontimeout = () => { done("题库服务响应超时"); resolve(); };
+        xhr.timeout = 120000;
+        xhr.send(null);
+      } catch(e) { /* 离线 file:// 下 XHR 失败时降级到内嵌 __KJBank */ done("无法读取题库数据："+(e&&e.message||e)); }
+    });
   }
-  function ensure(value, ver) {
-    if(!bank.q||!bank.lec){fetchBank(value,ver);return;}
+  async function ensure(value, ver) {
+    if(!bank.q||!bank.lec){await fetchBank(value,ver);return;}
     for(const raw of value.trim().toUpperCase().split(/[,，;；\n]+/)) {
       const s=raw.trim();
       if(!s) continue;
       if(/^[A-Z]\d{8}$/.test(s)) {
-        if(!bank.lec[s]) {fetchBank(value,ver);return;}
+        if(!bank.lec[s]) {await fetchBank(value,ver);return;}
         continue;
       }
       const m=/^(\d{1,6})(?:\s*[:：~～–-]\s*(\d{1,6}))?$/.exec(s);
@@ -129,17 +140,17 @@ window.KJExport = (() => {
       const a=+m[1],b=m[2]?+m[2]:a;
       if(b<a) continue;
       for(let i=a;i<=b;i++) {
-        if(!bank.q[String(i).padStart(6,"0")]) {fetchBank(value,ver);return;}
+        if(!bank.q[String(i).padStart(6,"0")]) {await fetchBank(value,ver);return;}
       }
     }
   }
-  function select(value, ver) {
+  async function select(value, ver) {
     ready();
     if(ver && ver !== (window.KJ_VERSION || "current")) {
       window.KJ_VERSION = ver;
-      fetchBank(value, ver);
+      await fetchBank(value, ver);
     }
-    ensure(value,ver);
+    await ensure(value,ver);
     if(!bank.q||!bank.lec){
       throw Error("题库数据加载失败："+(window.__KJBANK_ERROR||"请刷新页面后重试"));
     }
@@ -165,11 +176,11 @@ window.KJExport = (() => {
     }
     return {items,title:names.length===1&&items.every(i=>i.lecture)?names[0]:"数学练习"};
   }
-  function selectGroups(groups,title,ver){
+  async function selectGroups(groups,title,ver){
     const items=[],seen=new Set();
     for(const group of groups){
       if(!group.expression)continue;
-      const job=select(group.expression,ver);
+      const job=await select(group.expression,ver);
       for(const item of job.items){
         // Distinct handouts retain their sequence, including intentional repeated questions.
         if(!item.lecture && seen.has(item.qid))continue;
@@ -207,7 +218,7 @@ window.KJExport = (() => {
     if(!job.items.length) throw Error("没有可导出的题目。");
     const fields={...defaults,...job.fields};
     const scale=Number(job.font||10)/10;
-    const doc=new KJDocument(job.title,scale,bank.math,job.watermark??{enabled:true,text:"MathArchive · Demo",opacity:8});
+    const doc=new KJDocument(job.title,scale,bank.math,job.watermark??{enabled:true,text:"MathArchive 演示版",opacity:8});
     const body=doc.body;
     doc.drawTitle(job.title);
     if(job.summary) {
@@ -393,5 +404,5 @@ window.KJExport = (() => {
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").slice(0,160)+".pdf";
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   }
-  return {settings,ready,choose,setFiles,select,selectGroups,generate,download,needsImages:items=>items.some(i=>!KJOriginals.find(String(i.qid).padStart(6,"0"))),hasImages:()=>Boolean(directory||files)};
+  return {settings,ready,choose,setFiles,select,selectGroups,generate,download,needsImages:items=>(items||[]).some(i=>!KJOriginals.find(String(i.qid).padStart(6,"0"))),hasImages:()=>Boolean(directory||files)};
 })();

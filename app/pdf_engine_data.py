@@ -625,7 +625,8 @@ def build_payload(connection, expression, version="current"):
     qids, lids = parse_expression(connection, expression)
     bank = _scope_bank(connection, g, qids, lids)
     qids_all = sorted(set(qids) | {q for items in bank["lec"].values() for q, _ in items[1]})
-    originals = build_originals(qids_all)
+    vector = EXTRA.get('vector_originals', fitz is not None)
+    originals = build_originals(qids_all) if vector else {"stems": {}, "answers": {}, "aiSolutions": {}}
     versions, oldtex_errors = {}, {}
     if version == "old_2022":
         global _QV

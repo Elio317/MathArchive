@@ -13,8 +13,11 @@ function update() {
     item.disabled = selected.includes(item.dataset.select);
     item.textContent = item.disabled ? '已选入' : '加入试卷';
   }
-  const count = document.querySelector('#paper-count');
-  if (count) count.textContent = count.dataset.fixed ? count.dataset.fixed : '已选 ' + selected.length + ' 题';
+  const badges = document.querySelectorAll('#paper-count,#nav-paper-count');
+  for (const count of badges) {
+    count.textContent = count.dataset.fixed ? count.dataset.fixed : '已选 ' + selected.length + ' 题';
+    count.hidden = count.id === 'nav-paper-count' ? selected.length === 0 : false;
+  }
   const list = document.querySelector('#selection');
   if (!list) return;
   list.replaceChildren();
@@ -69,7 +72,7 @@ if (prepare) prepare.onclick = async () => {
     container.append(frame);
     await loaded;
     const win = frame.contentWindow;
-    const items = win.KJExport.select(expression).items;
+    const items = (await win.KJExport.select(expression)).items;
     const ids = items.map(item => item.qid);
     if (sequence && JSON.stringify(items.map(item => [item.qid, item.block])) !== JSON.stringify(sequence)) {
       throw Error('离线引擎与数据库的讲义条目或板块顺序不一致');

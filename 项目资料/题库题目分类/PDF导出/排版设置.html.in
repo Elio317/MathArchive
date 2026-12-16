@@ -1,0 +1,8 @@
+<div><label for="pdfTitle">PDF 标题</label><input id="pdfTitle" type="text" autocomplete="off" placeholder="留空使用默认标题"></div>
+<label for="edition">导出版本</label><select id="edition"><option value="teacher">教师版</option><option value="teacher_simple">教师版（精简使用记录）</option><option value="teacher_sols">教师版（仅答案与解答）</option><option value="withanswer">仅题目和答案</option><option value="student">学生版（仅题目）</option></select>
+<label><input type="checkbox" id="aiSolution" checked> 使用题库中已有的 AI 补充解答</label>
+<label><input type="checkbox" id="includeUsage" checked> 导出使用记录</label>
+<label for="usageFilter">使用记录范围</label><input type="text" id="usageFilter" placeholder="班级或届别，用逗号分隔，默认全部">
+<div class="cols"><div><label for="font">正文字号</label><select id="font"><option value="10">正常</option><option value="11">稍大</option><option value="12">大</option></select></div>
+<div><label for="space">题后留白（厘米）</label><input id="space" type="number" min="0" max="20" step="0.1" value="0"></div></div>
+<label><input type="checkbox" id="separate"> 每题另起一页</label>

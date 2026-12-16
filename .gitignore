@@ -1,0 +1,52 @@
+# 发布内容与隐私排除清单（git 与发布器共用语义）
+
+# --- 真实数据与敏感信息：绝不入库、绝不打包 ---
+控江*/
+*控江*
+kongjiang*
+**/真实*
+**/原始数据/
+**/事实数据库/
+**/学生*
+**/成绩*
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+
+# --- 凭据与本地配置 ---
+ai_config.json
+*_secret*
+*.key
+**/runtime/
+**/service.json
+
+# --- 构建产物与暂存 ---
+staging/
+build/
+*.pyc
+__pycache__/
+*.log
+.backup*
+~*
+
+# --- 大型素材（演示版不含真实图片/字体） ---
+**/题目图片/
+**/*.pdf
+**/*.png
+**/*.jpg
+
+# --- 外部来源登记 ---
+外部档案来源.json
+*外部*
+
+# --- 开发证据（不入发行版，保留在工作区） ---
+evidence/
+collaboration/
+协同工程/
+
+# --- 演示素材取反（虚构内容，随仓库分发；PDF/PNG 内嵌 OFL 字体） ---
+!app/database/materials/
+!app/database/讲义原件/
+!app/assets/question_images/
+!项目资料/题目原文/
+!项目资料/题库题目分类/使用记录/

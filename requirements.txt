@@ -1,0 +1,28 @@
+# MathArchive 公开发行版 Python 依赖清单
+# 许可证状态以实际安装版本仓库 LICENSE 为准，构建时逐项核实并生成 THIRD_PARTY_LICENSES.md
+# 说明：本地运行环境（Windows x64 / Python 3.x）已在正式题库验证；版本号构建时用 pip freeze 固化。
+
+# --- 统计研究（demo 研究数据模拟用；正式构建可从白名单裁剪） ---
+numpy        # BSD-3，低风险（待核实）
+pandas       # BSD-3，低风险（待核实）
+scipy        # BSD-3，低风险（待核实）
+matplotlib   # PSF 类宽松，需保留版权声明（待核实）
+Pillow       # MIT-CMU 类，低风险（待核实）
+pypinyin     # MIT 类，低风险（待核实）
+
+# --- 数据库构建 ---
+openpyxl     # MIT 类，低风险（待核实）
+
+# --- PDF 文本/裁片（⚠ 许可证待决策，见 AGENTS.md 与 release_rules.json） ---
+# PyMuPDF(fitz)：AGPL-3.0 或商用双许可，公开版发布前必须决策：替换 / 商用授权 / 去除相关功能。
+# 本文件默认不列出 fitz；构建器将检查「无 fitz 的降级路径」是否满足演示需求。
+# PyMuPDF            # 默认禁用（待决策）
+
+# --- 字体子集化 ---
+fontTools    # MIT 类，低风险（待核实）
+
+# --- 注意事项 ---
+# 1. 运行时外部依赖：pdflatex / kpsewhich（TeX Live），不可随仓库打包，README 需声明安装方式。
+# 2. 字体：正式题库使用 Windows 系统字体 STZHONGS.TTF / simhei.ttf（不可再分发）。
+#    公开版必须替换为 OFL 字体（如 思源宋体/黑体、Noto），并同步修改字体路径表。
+# 3. JS vendor：jsPDF 4.2.0 / pdf-lib / KaTeX（MIT 类，待核实），随仓库保留 LICENSE。

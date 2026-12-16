@@ -1,0 +1,16 @@
+.kj-form{font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#333}.kj-form label{display:block;margin:.8rem 0 .4rem;color:#555}.kj-form input,.kj-form select,.kj-form button{font:inherit;box-sizing:border-box}
+.kj-form input:not([type=checkbox]):not([hidden]),.kj-form select{width:100%;padding:.65rem .8rem;border:1px solid #ccc;border-radius:6px;background:white;color:#333}.kj-form :focus-visible{outline:2px solid #3498db;outline-offset:2px}
+.kj-form .export-fields{margin:1rem 0;padding:8px 12px 12px;display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;border:1px solid #ddd;border-radius:6px}
+.kj-form .export-fields label{display:inline-flex;align-items:center;gap:4px;margin:0}.kj-form .export-fields select{width:auto;padding:3px 6px}.kj-form select:disabled{opacity:.5}
+.kj-form .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.kj-form button{cursor:pointer;border:1px solid #bfcad3;border-radius:6px;background:#fff;padding:.45rem .8rem;color:#285879}.kj-form button[type=submit]{width:100%;background:#3498db;color:#fff;border:0;padding:.85rem;font-weight:600;margin-top:1rem}.kj-form button[type=submit]:hover{background:#2980b9}.kj-form button:disabled{opacity:.6}.kj-form small,.kj-form output{color:#4c5963}.kj-form output{display:block;margin-top:.5rem}.kj-form [hidden]{display:none!important}
+.card-export{font:12px/1.5 sans-serif;white-space:nowrap;margin:0 6px;padding:3px 8px;color:var(--unit,#1769aa);background:white;border:1px solid currentColor;border-radius:5px;cursor:pointer}.card-export:disabled{opacity:.45;cursor:default}
+.kj-dialog{box-sizing:border-box;max-width:min(560px,94vw);width:100%;max-height:90vh;overflow:auto;padding:24px;color:#333;border:0;border-radius:12px;background:white;box-shadow:0 8px 38px #0003}.kj-dialog::backdrop{background:#0005}.kj-dialog header{display:flex;align-items:center;justify-content:space-between;gap:1rem}.kj-dialog h2{font:600 20px/1.45 sans-serif;margin:0}.kj-dialog header button{background:white;border:1px solid #ccc;border-radius:5px;cursor:pointer;padding:5px 10px}.kj-form output[data-error]{color:#aa251d}
+
+.watermark-fields{border:1px solid #ddd;border-radius:6px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px 12px 12px;margin:12px 0}
+.watermark-fields label,.kj-form .watermark-fields label{display:inline-flex;gap:6px;align-items:center;margin:0;font:inherit}
+.watermark-fields input[type=text],.kj-form .watermark-fields input[type=text]{width:15em;max-width:52vw;padding:5px 8px}
+.watermark-fields input[type=range],.kj-form .watermark-fields input[type=range]{width:85px;padding:0}
+.watermark-fields output,.kj-form .watermark-fields output{margin:0;min-width:3ch}
+
+dialog.kj-dialog[open]{position:fixed;inset:0;margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);height:fit-content}
+.export-fields .grade-options{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.grade-options label{white-space:nowrap}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "paths": {
+    "data": "database/original",
+    "facts": "database/facts.sqlite",
+    "records": "database/facts.sqlite",
+    "materials": "database/materials",
+    "images": "assets/question_images",
+    "publish": "build/html",
+    "gen_cat": "src/generators/question_category",
+    "gen_chain": "src/generators/database_chain",
+    "log": "logs",
+    "archive": "database/archive",
+    "research_prog": "src/generators/research",
+    "research": "research",
+    "matrix": "research/matrix_data.csv",
+    "box": "database/import",
+    "grade": "database/import",
+    "research_input": "research/input",
+    "evidence": "evidence",
+    "sources": "database/external_sources.json",
+    "repo": "src",
+    "stage": "build/staging",
+    "asset_hash": "database/asset_index.json",
+    "usage_dir": "database/usage",
+    "backup_dir": "backups",
+    "history_dir": "database/history",
+    "dingzheng_src": "database/import/dingzheng.sqlite",
+    "paper_prog": "src/generators/pdf",
+    "pdf_export": "build/html/pdf_export.html",
+    "math_script": "src/generators/question_category/pdf_gen/vendor/katex.min.js",
+    "objectives": "database/import/question_objectives.csv"
+  },
+  "branding": {
+    "title": "MathArchive",
+    "name": "MathArchive",
+    "watermark": "MathArchive 演示版"
+  },
+  "data": {
+    "source_adapter": "demo",
+    "demo": true
+  },
+  "network": {
+    "enabled": false
+  },
+  "compat": {
+    "KJ_ROOT": "MA_ROOT",
+    "KJ_FACTS": "MA_FACTS",
+    "KJ_DZ": "MA_RECORDS",
+    "KJ_ORIG": "MA_MATERIALS",
+    "KJ_CAT": "MA_GEN_CAT",
+    "KJ_CHAIN": "MA_GEN_CHAIN",
+    "KJ_LOG": "MA_LOG",
+    "KJ_ARCH": "MA_ARCHIVE",
+    "KJ_RESEARCH": "MA_RESEARCH",
+    "KJ_RESEARCH_PROG": "MA_RESEARCH_PROG",
+    "KJ_MATRIX": "MA_MATRIX",
+    "KJ_EVIDENCE": "MA_EVIDENCE",
+    "KJ_SOURCES": "MA_SOURCES",
+    "KJ_REPO": "MA_REPO",
+    "KJ_STAGE": "MA_STAGE",
+    "KJ_PUBLISH": "MA_PUBLISH",
+    "KJ_PAGES": "MA_PUBLISH",
+    "KJ_PROJECT": "MA_ROOT"
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>题目 PDF 导出</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7fa;color:#333;margin:0;padding:2rem;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:736px;margin:0 auto;padding:2.5rem;border-radius:12px;background:#fff;box-shadow:0 4px 20px #0001}h1{text-align:center;font-size:1.8rem;color:#2c3e50;margin:0 0 1.5rem;padding-bottom:1rem;border-bottom:2px solid #3498db}
+@media(max-width:600px){body{padding:12px}main{padding:20px}h1{font-size:1.5rem}}
+body{min-height:100vh;display:flex;flex-direction:column}main{width:min(736px,100%);margin:auto}</style><!--FORM_STYLE--></head><body><main><h1>题目 PDF 导出</h1>
+<form class="kj-form" id="form">
+<div id="expressionRow"><label for="pid">题号区间或讲义号</label><input id="pid" type="text" required autocomplete="off" placeholder="1:5,7:8,20001 或 G20260437"></div>
+<fieldset class="export-fields" id="exportFields"><legend>题目备注</legend></fieldset>
+<!--LAYOUT_FIELDS-->
+<div><button type="button" id="folder">选择题图文件夹</button> <small id="folderMsg">选择 timu_images 后优先使用题图，缺图时使用已收录的现版原文。</small></div>
+<input id="files" type="file" accept="image/png" webkitdirectory multiple hidden><button type="submit" id="submit">下载 PDF</button>
+<output id="msg" aria-live="polite"></output></form></main>
+<!--EXPORT_RUNTIME--><!--FORM_SCRIPT--><script>mountExportForm(document.getElementById("form"));</script></body></html>

@@ -1,0 +1,1130 @@
+{
+ "build_id": "20261216_192305",
+ "built_at": "2026-12-16T19:23:05",
+ "profile": {
+  "product_name": "MathArchive",
+  "demo_slogan": "面向数学题库管理的本地自托管演示系统",
+  "version": "0.1.0-demo",
+  "license": "待定（发布前由所有者确认 OSS 协议）"
+ },
+ "rules": {
+  "schema": "release_rules/1",
+  "note": "MathArchive 机器可读发布规则（任务书 6.2）。构建器逐条执行，任一规则失败即阻断发布。",
+  "updated": "2026-12-16T02:33+08:00"
+ },
+ "files": [
+  {
+   "path": ".gitignore",
+   "sha256": "b134211e13528c9b64ecf52deb4f18c2b0a87022f2939bc2fbd143264a8b3377",
+   "size": 726
+  },
+  {
+   "path": "AGENTS.md",
+   "sha256": "018373573e9900fc549a8a7b0233539f975d0a5222e5981a13ebaf461d90943e",
+   "size": 1587
+  },
+  {
+   "path": "CHANGELOG.md",
+   "sha256": "54d16d9601ef50081a2388465e41faa51f783c3ce9c81510dbf012ce4b70052c",
+   "size": 1020
+  },
+  {
+   "path": "LICENSE",
+   "sha256": "4c958bba23bf68e2852366043c8f4cdd7555562512730c5c871f0260cb006397",
+   "size": 1064
+  },
+  {
+   "path": "README.md",
+   "sha256": "05a38da8db93156c02e9400e2f76bdbe435c81e6f68dcd129b1d966961744190",
+   "size": 7176
+  },
+  {
+   "path": "README_EN.md",
+   "sha256": "63203f7ad9d5a9f1c9567914aced87942d2b77701636f835ffdf20cfe69c058d",
+   "size": 7331
+  },
+  {
+   "path": "requirements.txt",
+   "sha256": "6f572bdc49b34067d46a29a1d4abffeae27ff12d450172d4feb091af68043582",
+   "size": 1706
+  },
+  {
+   "path": "THIRD_PARTY_LICENSES.md",
+   "sha256": "397c7a414a63eacf345b3da71ab0d9ecca6a87742d8a711c6cf756bdade257a9",
+   "size": 5136
+  },
+  {
+   "path": "THIRD_PARTY_NOTICES.md",
+   "sha256": "bc276d6d4072fce119b840c94076835ae99364800cc75521f342fd6db3b6e256",
+   "size": 2739
+  },
+  {
+   "path": "使用说明.md",
+   "sha256": "7b50cf93a3ad3a620aa124fc477a6e8a7d36076ce4d0a1b6232e033c2f17df5b",
+   "size": 5164
+  },
+  {
+   "path": "启动题库.bat",
+   "sha256": "e277ea4b7ffb59d34f4124d28cb1f24af61b4e93f2cda9067e5f434c98cb33bd",
+   "size": 264
+  },
+  {
+   "path": "题库检索.html",
+   "sha256": "a422308376c71b980331a850a18ca5d72fd84127e2d653e86669315f10aa2da3",
+   "size": 2306257
+  },
+  {
+   "path": "app/app.py",
+   "sha256": "66889e02286f395b5c8dced52289e4cd7a23921f5822382ca52249e95884fac7",
+   "size": 38630
+  },
+  {
+   "path": "app/archives.py",
+   "sha256": "2cc2437a39b1adc3bb1e4683e75deefe361bd0542517a1587a957a91362866dc",
+   "size": 3466
+  },
+  {
+   "path": "app/build_indexes.py",
+   "sha256": "96f54529b2bb3d489adbeb902b24a531d39ca6c6c6483f2eca35c9fd6c25864c",
+   "size": 4211
+  },
+  {
+   "path": "app/health.py",
+   "sha256": "3e0b63216f75dd5c62b7a734ffb56162439328364956c504e14f11fd79ef751d",
+   "size": 10099
+  },
+  {
+   "path": "app/home.py",
+   "sha256": "e9d5507af5e75207a46ff5e35e6f463147415f9a05b967d86ccea1eafadd92f5",
+   "size": 6643
+  },
+  {
+   "path": "app/import_local.py",
+   "sha256": "b60ffb155b4f20312bc49afa93ce6a57a524d0ea381cbc6cb25b9d272413ad83",
+   "size": 6204
+  },
+  {
+   "path": "app/kjenv.py",
+   "sha256": "0c3dc821911a0297f0e1f5ff0bce22b4df60cd9c6ae75000ef3f01ebd38df476",
+   "size": 1408
+  },
+  {
+   "path": "app/launcher.py",
+   "sha256": "6eb3321efca2595712da34184b5a85d649f0f5593121bff6b86c50334ec1f994",
+   "size": 7923
+  },
+  {
+   "path": "app/learning.py",
+   "sha256": "55933bef1997daabfdab717fa3e623fbf1d934e40be27bd2ecd018ce0a467d9a",
+   "size": 6890
+  },
+  {
+   "path": "app/lectures.py",
+   "sha256": "bfdbc187ebad18879434cbfd4bc1c115d7c920e09d6aaf68373456902fad15da",
+   "size": 1591
+  },
+  {
+   "path": "app/locations.py",
+   "sha256": "e4571277eb03c44bf432fc0422af5fcacd0f193222bee0a320d1bae4ea1dfb3b",
+   "size": 1303
+  },
+  {
+   "path": "app/maintenance.py",
+   "sha256": "e559b3993fae15deace410041ef081ee0a84550ad99a19608514cc91318f50a0",
+   "size": 42810
+  },
+  {
+   "path": "app/maintenance_gui.py",
+   "sha256": "16812ab09f71558e2c7125176c8485b3f36c04e2172ff627ed8afaf7e62b39ca",
+   "size": 10400
+  },
+  {
+   "path": "app/math.js",
+   "sha256": "51c71b42ac8f9732b927f360efd44952516be8b0f647e3eb405548610f055930",
+   "size": 2424
+  },
+  {
+   "path": "app/matharchive.json",
+   "sha256": "7dd4f83f3e8a427168c4166ffcc41f74ca5e71d0cbfdb0833ecff7e8350f37b4",
+   "size": 1979
+  },
+  {
+   "path": "app/paper.js",
+   "sha256": "62087b19938f6dce773bbc55ba050a662b59869a98851e39a560830f8a5d5aeb",
+   "size": 4502
+  },
+  {
+   "path": "app/pdf_engine_data.py",
+   "sha256": "76e77106a79d7b09498a0efcc88c7c3614f791b9aa3efd97c7795d0027a3b9b8",
+   "size": 26565
+  },
+  {
+   "path": "app/relations.py",
+   "sha256": "22957a541270fe3585dac362ae74ce294ac609b3a1862ef7f32ec3927e986b32",
+   "size": 1504
+  },
+  {
+   "path": "app/research.py",
+   "sha256": "54eee1809a35d3beb4cb9d3fcc5f592d495153acb6bf30a952ae72583b7b88d7",
+   "size": 12107
+  },
+  {
+   "path": "app/research_advanced.py",
+   "sha256": "34580c088e0f8d361b22e11aacb80281086967bfb583cb9d6cdf68ece1e35c5e",
+   "size": 13685
+  },
+  {
+   "path": "app/research_charts.py",
+   "sha256": "6d84d3334f2e1bb4423e3ce80947134dae887ae3beb692a1a5857722d0a5efa1",
+   "size": 10072
+  },
+  {
+   "path": "app/research_common.py",
+   "sha256": "48f5fd83d5a6f4a2adce6a0c3d036ba934c97338b7b1b3f02db92760c3dd1858",
+   "size": 3984
+  },
+  {
+   "path": "app/research_config.json",
+   "sha256": "e272d780d63ba8e79c6fea2726fa8082b975ff1dca32aa5d9a2a4512570afbb8",
+   "size": 1996
+  },
+  {
+   "path": "app/research_data_gen.py",
+   "sha256": "f283b940d2e4f0dffb05905bd78eae62a2167b910934d1fc771673b2a3cb9a48",
+   "size": 11720
+  },
+  {
+   "path": "app/research_matrix.py",
+   "sha256": "c63050adc9cc6a3133973be3b8c7d694e0c899f0553312a6bcf7fd382973b6fd",
+   "size": 20207
+  },
+  {
+   "path": "app/research_publish.py",
+   "sha256": "b2cefa7b6f6e1ef2c344eb1661ee5228d887aced0fc70111e921db7549a24884",
+   "size": 4512
+  },
+  {
+   "path": "app/research_regression.py",
+   "sha256": "91e1ad98946dd46be0ed056f9d56475a58bcbdf63fb01695ba2e8be8de4c6737",
+   "size": 6706
+  },
+  {
+   "path": "app/research_report.py",
+   "sha256": "7632457c3af9a18a5590ffda0a55584414a61a1d15b11c5b34d8f05b19270f72",
+   "size": 10708
+  },
+  {
+   "path": "app/research_run.py",
+   "sha256": "42048d9b6247f68c7b261dce8d6475bc46bd1cb29acc9ec07be9ac4116a7d265",
+   "size": 12049
+  },
+  {
+   "path": "app/research_stats.py",
+   "sha256": "2bcbd88b00987bc360e227b0ee912492a8ce709a3ef614bfda37048d1d9dec86",
+   "size": 8418
+  },
+  {
+   "path": "app/score_semantics.py",
+   "sha256": "7371361847095f02f5008f5ac7c9375952c2916cb5e8c0a8b9a87e49be6fe67e",
+   "size": 1175
+  },
+  {
+   "path": "app/snapshots.py",
+   "sha256": "ea5d85198d78595bbec8bcbfabeec777e53f0971d1ae82f2c04a13435cab107d",
+   "size": 7645
+  },
+  {
+   "path": "demo_data/demo_generate.py",
+   "sha256": "913010a33bf8c8593aad615a81a91ecbaf31346e972c0e88bd9749f385817f6a",
+   "size": 9449
+  },
+  {
+   "path": "demo_data/demo_questions.json",
+   "sha256": "14f96697ace7f6b51f03357d615d893dc024c49b7ea90ecd904188eeccd27d4a",
+   "size": 5229
+  },
+  {
+   "path": "demo_data/demo_support_data.json",
+   "sha256": "f2e9486ea35b3a94e52d4abad990c6d9097c22804214daa736545876e63e679e",
+   "size": 3154
+  },
+  {
+   "path": "demo_data/README.md",
+   "sha256": "f4a4b9f35bc45c33f3512363ae0e662980bc83da51ebc0480526a2ee5ee29884",
+   "size": 860
+  },
+  {
+   "path": "kernel/demo.sqlite",
+   "sha256": "2dc2c50b860adc3045ad1a57be8ecc88576290fcf2893b7d841e8333958649fe",
+   "size": 262144
+  },
+  {
+   "path": "kernel/demo_seed.py",
+   "sha256": "4a40fdb21cf837378948a19adb3b1c115f8381f6656892df0236e30314ed47f8",
+   "size": 15938
+  },
+  {
+   "path": "kernel/schema.py",
+   "sha256": "a7eeac75f1360caeb4f1e751d1b1aedb5373abc842de33ea95db2b962a7e5b67",
+   "size": 3616
+  },
+  {
+   "path": "kernel/schema.sql",
+   "sha256": "0ab2f46346522a563366f5eaf591123886c2093bd4812c995361316c3b556edf",
+   "size": 5651
+  },
+  {
+   "path": "kernel/verify_900002.py",
+   "sha256": "29aaf391e97198f894a13252cf748bc1e170208d585f69b5b8e8fbd374479d35",
+   "size": 1107
+  },
+  {
+   "path": "kernel/verify_demo_coverage.py",
+   "sha256": "d2d5ae92d8c81bdfc995274cdb6ab7a9a8fd850b79f1c97d908ec2f100fb09a7",
+   "size": 4466
+  },
+  {
+   "path": "独立网页/manifest.json",
+   "sha256": "92eb7b62d7d5c99266408a783ed87b9595b308b6375dacbd54f97db6f2f6588a",
+   "size": 388
+  },
+  {
+   "path": "独立网页/PDF导出.html",
+   "sha256": "a72a138ab22f16ee59ff9aa64ccf4073e255dd7356bb225441d8e0237a13e775",
+   "size": 1809551
+  },
+  {
+   "path": "独立网页/学生错题.html",
+   "sha256": "4673c12e6bfdeb2ed687a9088b2060e808201e1759d5af3caa6d2b866dcf2e64",
+   "size": 1833686
+  },
+  {
+   "path": "独立网页/教学目标.html",
+   "sha256": "eb87b656bc5b312f418294f71f179f249daf21ff7bfd88f69be7f530d606df09",
+   "size": 2111502
+  },
+  {
+   "path": "独立网页/来源索引.html",
+   "sha256": "e1b510da460e939effae66dc3dea54279f5b269061ed852e0f1b5ad36746d19d",
+   "size": 1830811
+  },
+  {
+   "path": "独立网页/标签字典.html",
+   "sha256": "46f6e0795ea4c51341ed76e67ad9bd3b2c095e2bb1584ff87e91d3a2db93ad1c",
+   "size": 1837146
+  },
+  {
+   "path": "独立网页/讲义索引.html",
+   "sha256": "09a90b40d932382b6f9107d03b86b574f51c35760c7a490b1ada80f15b51aeb8",
+   "size": 1834831
+  },
+  {
+   "path": "项目资料/题库题目分类/无标签_题号列表.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "项目资料/题库题目分类/暂无标签_题号列表.txt",
+   "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+   "size": 2
+  },
+  {
+   "path": "项目资料/题库题目分类/来源题号范围.csv",
+   "sha256": "b0c5272f729131d49ec7cbbf4c6e594b33275de1e3b99bca60463799c511817a",
+   "size": 118
+  },
+  {
+   "path": "项目资料/题库题目分类/标签字典_层级总表.csv",
+   "sha256": "0d1cab7d7bdacf321444f08118c050fb16cab454ed6fdce8db2a67ea9b978c4e",
+   "size": 260
+  },
+  {
+   "path": "项目资料/题库题目分类/题库明细_全量.csv",
+   "sha256": "1bafbc0058b242ef006b44c36d78932fea117a3d1788550f300caf44ef0dd9bf",
+   "size": 933
+  },
+  {
+   "path": "项目资料/题库题目分类/题目讲义总表.csv",
+   "sha256": "1cd7ed876cc33b9cf27c47a1674dd83916882dd7da9466af444f4c893402b63d",
+   "size": 513
+  },
+  {
+   "path": "项目资料/题目原文/历史TeX/900001.tex",
+   "sha256": "102db3356ce0543ffebd1a438197fbe32b05a1213798e2cc415a406308267388",
+   "size": 471
+  },
+  {
+   "path": "项目资料/题目原文/历史TeX/900002.tex",
+   "sha256": "fd4079938aac5e9fe0a4e8fcea1b82814a42bad273271aa934b1277437e9e313",
+   "size": 761
+  },
+  {
+   "path": "项目资料/题目原文/历史TeX/900003.tex",
+   "sha256": "5d73b1df0f5e7e4e43ae8efab9218be93a4cdcc4fe852b9bbee4a88c07ab3c1b",
+   "size": 437
+  },
+  {
+   "path": "项目资料/题目原文/历史TeX/900004.tex",
+   "sha256": "1181cbbd2e9c2ed1080c856df0627570ddf1b809871950e33f1a7ab3ce31dbb5",
+   "size": 401
+  },
+  {
+   "path": "项目资料/题目原文/原版PDF/900001.pdf",
+   "sha256": "966c838e687af60b76416951313b3448fef9de9b1071e6f0aa35fdf2115f787e",
+   "size": 16232
+  },
+  {
+   "path": "项目资料/题目原文/原版PDF/900002.pdf",
+   "sha256": "c66e8d0bd39b8bf8fd552330e67ee989f60e46f9541e998c4b22af40499633af",
+   "size": 17286
+  },
+  {
+   "path": "项目资料/题目原文/原版PDF/900003.pdf",
+   "sha256": "5bbd60b5eb6b94aeaa9f75d66a92d39c1f5d39318330955eb238e9dc04b6f3b5",
+   "size": 21412
+  },
+  {
+   "path": "项目资料/题目原文/原版PDF/900004.pdf",
+   "sha256": "cf5e199624878cfcb10f60ecd676557610c9a67d6fbaa39f3a1b1409677e05e5",
+   "size": 16620
+  },
+  {
+   "path": "项目资料/题目原文/原版PDF/索引.json",
+   "sha256": "1a2e98d8b8aa5181995ce5fe0572d6f3f3e4b17af105d3f109fe6bb6e4f7ab4d",
+   "size": 287
+  },
+  {
+   "path": "项目资料/题目原文/原版解答/900001ans.pdf",
+   "sha256": "2c1a096a8b50d6668171a212d2ee7af5cd6dfebaf2f391cd7567daed7eb5cd53",
+   "size": 15541
+  },
+  {
+   "path": "项目资料/题目原文/原版解答/900002ans.pdf",
+   "sha256": "ed274741eff80efc111f21c41a6d8b5b440812b5d307a6f2dbcf8513a192ecb0",
+   "size": 32951
+  },
+  {
+   "path": "项目资料/题目原文/原版解答/900003ans.pdf",
+   "sha256": "c6626d2b31cd55c07403b30fe19cef316a571d34fe841abcc2f65baf1174bf9c",
+   "size": 16639
+  },
+  {
+   "path": "项目资料/题目原文/原版解答/900004ans.pdf",
+   "sha256": "4c360c9d03dc2b036b7e1020068bbd1d03d426c71dc87e8cf36a38b2f4c93cdf",
+   "size": 15680
+  },
+  {
+   "path": "项目资料/题目原文/原版解答/索引.json",
+   "sha256": "31cc608b74a677d99f50f4975352a24c5fa7a8d72079fd4f6c4ccd0f78af9930",
+   "size": 443
+  },
+  {
+   "path": "项目资料/题目原文/排版/字段索引.json",
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "size": 2
+  },
+  {
+   "path": "项目资料/题目原文/排版/索引.json",
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "size": 2
+  },
+  {
+   "path": "项目资料/题目原文/检索文本/ans.json",
+   "sha256": "f4ee91fd6c28c8cd4d051ace1254106d8c1e15d899bc80528b89275ad0cbcb1b",
+   "size": 203
+  },
+  {
+   "path": "项目资料/题目原文/检索文本/old.json",
+   "sha256": "feeee28e4d4010fd1a41a1f169fa23a460e40de01334bdd42f788c91136350eb",
+   "size": 2183
+  },
+  {
+   "path": "项目资料/题目原文/检索文本/olddiff.json",
+   "sha256": "fc636e39a5db0f67d0fca162861d29cc180b19cfc0272780c0a7a9e6c106d606",
+   "size": 49
+  },
+  {
+   "path": "项目资料/题目原文/检索文本/stem.json",
+   "sha256": "d4db38ba3ec8bc5ecf5790bc43c1a0f618c4a6943863a978d13872366c2f6ac3",
+   "size": 973
+  },
+  {
+   "path": "项目资料/题目原文/检索文本/tex.json",
+   "sha256": "3560503e2c0926d3bccc468155412e2a2b553e6f97f0e05b3b81bdff3ffb27f1",
+   "size": 859
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/card-button.js",
+   "sha256": "9b74ab37a5fa6b989d5ee62a840e47ffbb812e200c09dc0c7ae152e5c78ee96f",
+   "size": 835
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/card-export.js",
+   "sha256": "f372c56b8df761be66a26fdbaf446506730f5c3a4033dd9fc726137effe16dd1",
+   "size": 957
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/export.js",
+   "sha256": "bb4aa46d781edf6c112117e2daaeb2ad128a839d89009e0b7e7eeb75e86398b8",
+   "size": 21052
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/form.css",
+   "sha256": "2c6369ada0a9112ab46d170f332292ced1e06505cd4ee99bd5db4b88d34b4a31",
+   "size": 2987
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/form.js",
+   "sha256": "61b3ea7d508df6ed403f65dca1cc6395405df91583af02215f151c4fd8cc3f0f",
+   "size": 2684
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/numbering.js",
+   "sha256": "af5d19934a1f961ebfa81fd5e5fbe1ae2ebc4b0b7e962adee8dc47be7373dedd",
+   "size": 572
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/originals.js",
+   "sha256": "5c604b2e39aafae8e1172cc2d97361404d193b49f72947a0ed8f4a89b9e50441",
+   "size": 2329
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/pdf.js",
+   "sha256": "f61548ae685098a4f483da3e6ee140d90a7a4f5da0d355c6a4bcba3f2af944be",
+   "size": 11984
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/unpack.js",
+   "sha256": "3a9728d00239db1574a42f72e3ca630e9b905c87405c407e015bd4ebefa15209",
+   "size": 227
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/导出表单.html.in",
+   "sha256": "40bb5ad8c9e9fa3b18661be24df8810dd6bf42f2223858508bc9c062cef8ece9",
+   "size": 1637
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/排版设置.html.in",
+   "sha256": "ff33a0987b3bac46dfaf052605ef6eb8ce6644ac3a0282f4b9fd37b3735596d4",
+   "size": 1264
+  },
+  {
+   "path": "项目资料/题库题目分类/使用记录/使用记录_班级总表.csv",
+   "sha256": "687374e997d619c227fd6652b2f143c3206c56faa7978bcaa87ad154ce492e36",
+   "size": 98
+  },
+  {
+   "path": "项目资料/题库题目分类/目标映射/单元目标_zhao.csv",
+   "sha256": "a248e4b93465493dd7bce5eaf92ee62c5ea0fc0ac304d8756e1501a5915e916f",
+   "size": 492
+  },
+  {
+   "path": "项目资料/题库题目分类/目标映射/课时目标_zhao.csv",
+   "sha256": "7b7ccb4059eb6b9a385e2759a02a7e75d93b9b92435199dab39e3c57b4d1a196",
+   "size": 635
+  },
+  {
+   "path": "项目资料/题库题目分类/目标映射/题目目标映射_zhao.csv",
+   "sha256": "70badf40fea50bee42b03da86ac51b872fa6cb638abf7d55fe95d43ebdcca030",
+   "size": 655
+  },
+  {
+   "path": "项目资料/题库题目分类/订正记录/学生三年覆盖.csv",
+   "sha256": "ff304f041d02bf646852fbf699dbdbd1f0397b3eb75adecb2da8af60c90eaacd",
+   "size": 240
+  },
+  {
+   "path": "项目资料/题库题目分类/订正记录/班级学生名单.csv",
+   "sha256": "37e3d7f88aaff0d4e04f4c3e1b4aadd74eb4db851ff7652c7f91db1c3360b45b",
+   "size": 664
+  },
+  {
+   "path": "项目资料/题库题目分类/订正记录/班级错题明细.csv",
+   "sha256": "3ca8a7153180d6c0505e8a9a4393bc7361408553e264940d9586fbac5486d692",
+   "size": 2067
+  },
+  {
+   "path": "项目资料/题库题目分类/订正记录/掺水分析_2026届/掺水率排名_2026届.csv",
+   "sha256": "5ba5d0ee35c79b4fe3c159303790a6c2eba45f80db0134fb1c341d0c1d1e7593",
+   "size": 27
+  },
+  {
+   "path": "项目资料/题库题目分类/订正记录/掺水分析_2026届/纯缺交率排名_2026届.csv",
+   "sha256": "8b4b5710d794d2ae2c81c07b4072c41037c0218d5735ce71797e29c36dc8761b",
+   "size": 46
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/vendor/jspdf-4.2.0.umd.min.js",
+   "sha256": "db83fc811c81a9c9c218f1787ba52fc9b4d0d0fbe51184ce3a4a4f8a7ba9a091",
+   "size": 420068
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/vendor/katex-LICENSE.txt",
+   "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+   "size": 1107
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/vendor/katex.min.js",
+   "sha256": "a29d2961d3146de5949d78ac7c1a9d93ae54955bad22a6db4fbe836e88e8bf48",
+   "size": 272537
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/vendor/pako-LICENSE.txt",
+   "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+   "size": 1104
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/vendor/pako_inflate.min.js",
+   "sha256": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
+   "size": 22682
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/vendor/pdf-lib-LICENSE.txt",
+   "sha256": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb",
+   "size": 1070
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/vendor/pdf-lib.min.js",
+   "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
+   "size": 525099
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/资料/bank_meta.json",
+   "sha256": "27bc78154078af2fe22554654b5d846523de992494804273375ba148881ba226",
+   "size": 153
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/资料/bank_payload.json",
+   "sha256": "159600f67f6ac5739a55556bc50bfc72e785a842556d68ea8a680b4ea2b973b0",
+   "size": 36225
+  },
+  {
+   "path": "项目资料/题库题目分类/PDF导出/资料/字体.js",
+   "sha256": "e3801f4e88fbe5eb597ee21f58fa95e97b3f4105fa1eb742f0e7e006586920f4",
+   "size": 567398
+  },
+  {
+   "path": "kernel/migrations/README.md",
+   "sha256": "91bbdb8091f395ea3cedb4239bc9818c39ad5702541e638e9501cec3f7af5756",
+   "size": 473
+  },
+  {
+   "path": "kernel/__pycache__/demo_seed.cpython-314.pyc",
+   "sha256": "4092b4c6498607cfc4c6d95eb0ace46d72b4a1b09c16b4f96429d2ecc548bef6",
+   "size": 17777
+  },
+  {
+   "path": "kernel/__pycache__/schema.cpython-314.pyc",
+   "sha256": "b0b3754769e133a5bfe108d782f5fed9b3d89a3740433a83c4deb8936cfa7b60",
+   "size": 5800
+  },
+  {
+   "path": "kernel/__pycache__/verify_demo_coverage.cpython-314.pyc",
+   "sha256": "0fff775de1334046a72881508b8cd87f374e002e1edec342d89e0513ba71620b",
+   "size": 7885
+  },
+  {
+   "path": "app/config/defaults.json",
+   "sha256": "e0b2ce79e7874086a90e60a8261070add750a09b7609a6aad1df40c62ddd679b",
+   "size": 1233
+  },
+  {
+   "path": "app/config/loader.py",
+   "sha256": "650ed15a28ef540a950dbe5e15a6a7ff5012ce3d26e1d697d3514d36ec180940",
+   "size": 9436
+  },
+  {
+   "path": "app/config/paths.py",
+   "sha256": "9471befe7374b6ba232d5f70dcfb53ada5a5631b4abcff475d48a5397bba4b99",
+   "size": 3641
+  },
+  {
+   "path": "app/config/__init__.py",
+   "sha256": "278e23cc74760c1f2d4ee9725657c8f31b9fccb250307b95faa690138ff74309",
+   "size": 575
+  },
+  {
+   "path": "app/database/asset_index.json",
+   "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+   "size": 4
+  },
+  {
+   "path": "app/database/external_sources.json",
+   "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+   "size": 4
+  },
+  {
+   "path": "app/database/facts.sqlite",
+   "sha256": "3101ee9289b9fa4bb2aef1d9106e705739c671d0147c4f6eec9893fc96323ae2",
+   "size": 262144
+  },
+  {
+   "path": "app/pdf_engine/export.js",
+   "sha256": "bb4aa46d781edf6c112117e2daaeb2ad128a839d89009e0b7e7eeb75e86398b8",
+   "size": 21052
+  },
+  {
+   "path": "app/pdf_engine/form.css",
+   "sha256": "2c6369ada0a9112ab46d170f332292ced1e06505cd4ee99bd5db4b88d34b4a31",
+   "size": 2987
+  },
+  {
+   "path": "app/pdf_engine/form.js",
+   "sha256": "94cc20857b80a86f9dafb59fedbd38a6441858ccaf51d6dd379db71bf1eafa8c",
+   "size": 2875
+  },
+  {
+   "path": "app/pdf_engine/live-data.js",
+   "sha256": "1f3c8c7f9ff93d7ba40eddfd77365c7048c88c93a455b0faf05efddedb01876e",
+   "size": 1759
+  },
+  {
+   "path": "app/pdf_engine/numbering.js",
+   "sha256": "af5d19934a1f961ebfa81fd5e5fbe1ae2ebc4b0b7e962adee8dc47be7373dedd",
+   "size": 572
+  },
+  {
+   "path": "app/pdf_engine/offline_pages_v2.py",
+   "sha256": "9c10ca119330cad4989af644f7faac26cec90887a724ca0b57052bb568282f89",
+   "size": 7551
+  },
+  {
+   "path": "app/pdf_engine/originals.js",
+   "sha256": "14a72e01739f9221e0b2abd6f617e610e851088f396a70e542ad126516c16c80",
+   "size": 2668
+  },
+  {
+   "path": "app/pdf_engine/pdf.js",
+   "sha256": "f61548ae685098a4f483da3e6ee140d90a7a4f5da0d355c6a4bcba3f2af944be",
+   "size": 11984
+  },
+  {
+   "path": "app/pdf_engine/导出表单.html.in",
+   "sha256": "85bbf779a2d2aa551b202d5f5fb1ad137ed78dd1de082bf35f479924e8191fd7",
+   "size": 1806
+  },
+  {
+   "path": "app/pdf_engine/排版设置.html.in",
+   "sha256": "b506cd415e940eae29f166e207ca45421dc91530af98f1896128d2434514a944",
+   "size": 1444
+  },
+  {
+   "path": "app/__pycache__/app.cpython-314.pyc",
+   "sha256": "8fab4d3cb28923988ca51513716b756e2a019598ead23d09381a784ca9638274",
+   "size": 63246
+  },
+  {
+   "path": "app/__pycache__/kjenv.cpython-314.pyc",
+   "sha256": "7e83148ebc2b5b2ca05c5eec64dac5450d63b5546665a6eac436a7ce1f3a1afa",
+   "size": 2058
+  },
+  {
+   "path": "app/__pycache__/launcher.cpython-314.pyc",
+   "sha256": "7f74dd00318944f45400988a43bd71c6dd9f3255b91213893ba5d42fc1f08911",
+   "size": 14537
+  },
+  {
+   "path": "app/__pycache__/lectures.cpython-314.pyc",
+   "sha256": "fae4e32c88359bfcedc57ea46f1e8a2c9815c63fc7bebee9310d36a9416db616",
+   "size": 2500
+  },
+  {
+   "path": "app/__pycache__/locations.cpython-314.pyc",
+   "sha256": "066edd91191c173033702873c9ebc51cdd6426d4e6d50e32abf11e40e47e63e9",
+   "size": 1944
+  },
+  {
+   "path": "app/__pycache__/pdf_engine_data.cpython-314.pyc",
+   "sha256": "4f1964f063f5e690df05b7991bdac57a653b016a4de70b301c85b4aee5b51a37",
+   "size": 44023
+  },
+  {
+   "path": "app/研究成果/现行版本.json",
+   "sha256": "4136c64a7414d7bb48ed66fce5203ca37e47f099bed6d9a886993f64638d5961",
+   "size": 841
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080705_1abaefb3/二维矩阵交互.html",
+   "sha256": "6ff1ae6b4d9e33529def440632363a6052949e75bd480cb54907c1266f980f65",
+   "size": 440090
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080705_1abaefb3/分布边界图.png",
+   "sha256": "5168d99e2eec91e795072627659a16db4ef8392da86c0db841c81595c8bb663b",
+   "size": 65365
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080705_1abaefb3/分类边界图.png",
+   "sha256": "f0eadc32cdadb740a8c59261ae5008c090fc5fe0fa018cca8181e2e40e6feadf",
+   "size": 36648
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080705_1abaefb3/均值置信图.png",
+   "sha256": "7c3922576d2613890f0ee86c0472aa38b577b406fc079d166d751fd507d02c8e",
+   "size": 46161
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080705_1abaefb3/版本.json",
+   "sha256": "07d4224d4ae09d16186bad7556f74590c9d1444fa5c86d4f4b2b71a5cafd0aa8",
+   "size": 751
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080705_1abaefb3/研究报告.html",
+   "sha256": "2dade84fdebd9f150d11c8ed529d523197cb058a54b006bc08e981d407ed8064",
+   "size": 11144
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080705_1abaefb3/研究指标汇总.csv",
+   "sha256": "3f94115a70ec4df5f194221eeea7616a50087d80607da61409767e1acb7d0e8f",
+   "size": 12795
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080705_1abaefb3/研究结果.json",
+   "sha256": "1abaefb3e520cbe6f03b294b83c2f6a56ac1f164d6459288c26cf38d258e6e7f",
+   "size": 33865
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080717_1abaefb3/二维矩阵交互.html",
+   "sha256": "6ff1ae6b4d9e33529def440632363a6052949e75bd480cb54907c1266f980f65",
+   "size": 440090
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080717_1abaefb3/分布边界图.png",
+   "sha256": "5168d99e2eec91e795072627659a16db4ef8392da86c0db841c81595c8bb663b",
+   "size": 65365
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080717_1abaefb3/分类边界图.png",
+   "sha256": "f0eadc32cdadb740a8c59261ae5008c090fc5fe0fa018cca8181e2e40e6feadf",
+   "size": 36648
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080717_1abaefb3/均值置信图.png",
+   "sha256": "7c3922576d2613890f0ee86c0472aa38b577b406fc079d166d751fd507d02c8e",
+   "size": 46161
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080717_1abaefb3/版本.json",
+   "sha256": "81bfaf087107036544ea209a272968aefd362dede0bc388b74fcbb5f92c2858b",
+   "size": 751
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080717_1abaefb3/研究报告.html",
+   "sha256": "2dade84fdebd9f150d11c8ed529d523197cb058a54b006bc08e981d407ed8064",
+   "size": 11144
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080717_1abaefb3/研究指标汇总.csv",
+   "sha256": "3f94115a70ec4df5f194221eeea7616a50087d80607da61409767e1acb7d0e8f",
+   "size": 12795
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_080717_1abaefb3/研究结果.json",
+   "sha256": "1abaefb3e520cbe6f03b294b83c2f6a56ac1f164d6459288c26cf38d258e6e7f",
+   "size": 33865
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_091415_1abaefb3/二维矩阵交互.html",
+   "sha256": "6ff1ae6b4d9e33529def440632363a6052949e75bd480cb54907c1266f980f65",
+   "size": 440090
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_091415_1abaefb3/分布边界图.png",
+   "sha256": "5168d99e2eec91e795072627659a16db4ef8392da86c0db841c81595c8bb663b",
+   "size": 65365
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_091415_1abaefb3/分类边界图.png",
+   "sha256": "f0eadc32cdadb740a8c59261ae5008c090fc5fe0fa018cca8181e2e40e6feadf",
+   "size": 36648
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_091415_1abaefb3/均值置信图.png",
+   "sha256": "7c3922576d2613890f0ee86c0472aa38b577b406fc079d166d751fd507d02c8e",
+   "size": 46161
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_091415_1abaefb3/版本.json",
+   "sha256": "14e150fd623dc31412c93908d0f63046df4a025b5c0537a59178705a20ec98f8",
+   "size": 751
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_091415_1abaefb3/研究报告.html",
+   "sha256": "494e5642ff05eeab126eb0115f964c8e0a6284fdddd830a02969be543bea4208",
+   "size": 11846
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_091415_1abaefb3/研究指标汇总.csv",
+   "sha256": "3f94115a70ec4df5f194221eeea7616a50087d80607da61409767e1acb7d0e8f",
+   "size": 12795
+  },
+  {
+   "path": "app/研究成果/重算版本/20261216_091415_1abaefb3/研究结果.json",
+   "sha256": "1abaefb3e520cbe6f03b294b83c2f6a56ac1f164d6459288c26cf38d258e6e7f",
+   "size": 33865
+  },
+  {
+   "path": "app/src/vendor/katex-LICENSE.txt",
+   "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+   "size": 1107
+  },
+  {
+   "path": "app/src/vendor/katex.min.js",
+   "sha256": "a29d2961d3146de5949d78ac7c1a9d93ae54955bad22a6db4fbe836e88e8bf48",
+   "size": 272537
+  },
+  {
+   "path": "app/src/vendor/fonts/NotoSansCJKsc-Regular.otf",
+   "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+   "size": 16437364
+  },
+  {
+   "path": "app/src/vendor/fonts/NotoSerifCJKsc-Regular.otf",
+   "sha256": "2a2eae2628df83556c54018c41e20fa532c1b862c5256ae8b3f23feb918d12ca",
+   "size": 24543080
+  },
+  {
+   "path": "app/src/vendor/fonts/OFL.txt",
+   "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+   "size": 4301
+  },
+  {
+   "path": "app/src/generators/question_category/pdf_gen/print_assets.py",
+   "sha256": "65b699064988c79024bfa99255360ab6008d98dddae4861fb79b844d380c033f",
+   "size": 3671
+  },
+  {
+   "path": "app/src/generators/question_category/使用记录/使用记录_班级总表.csv",
+   "sha256": "46b594ab505b22a3b8535fc737d2901dd70346a60f987ca3d2cea8d3e0a4ffba",
+   "size": 31
+  },
+  {
+   "path": "app/src/generators/question_category/复现说明/tree_common.py",
+   "sha256": "b22e19ca1e301ec4c62eb51acdc6b88993ae751a9b1e00d142da03332b7ff01d",
+   "size": 5539
+  },
+  {
+   "path": "app/src/generators/question_category/目标映射/讲义目标扫描.json",
+   "sha256": "1cf44d14360514388ce8233b10adde4a3fb0dff487b59192482f04ee31322b69",
+   "size": 17
+  },
+  {
+   "path": "app/src/generators/question_category/复现说明/__pycache__/tree_common.cpython-314.pyc",
+   "sha256": "cdfd606edf7553ca8426bfe8611c471d5b4a6db0da034664b8cda7872b73dada",
+   "size": 9487
+  },
+  {
+   "path": "app/src/generators/question_category/pdf_gen/vendor/katex.min.js",
+   "sha256": "a29d2961d3146de5949d78ac7c1a9d93ae54955bad22a6db4fbe836e88e8bf48",
+   "size": 272537
+  },
+  {
+   "path": "app/src/generators/question_category/pdf_gen/__pycache__/print_assets.cpython-314.pyc",
+   "sha256": "035e8fa9a66e9e485c7cabae98fb6c694bb355764b1f8ed89926925f3c1a570b",
+   "size": 6716
+  },
+  {
+   "path": "app/pdf_engine/vendor/jspdf-4.2.0.umd.min.js",
+   "sha256": "db83fc811c81a9c9c218f1787ba52fc9b4d0d0fbe51184ce3a4a4f8a7ba9a091",
+   "size": 420068
+  },
+  {
+   "path": "app/pdf_engine/vendor/jspdf-LICENSE.txt",
+   "sha256": "dc388ec35ff463288cdde3588a36fd4ed12a45deff053243b37309acc9ef583b",
+   "size": 1142
+  },
+  {
+   "path": "app/pdf_engine/vendor/pdf-lib-LICENSE.txt",
+   "sha256": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb",
+   "size": 1070
+  },
+  {
+   "path": "app/pdf_engine/vendor/pdf-lib.min.js",
+   "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
+   "size": 525099
+  },
+  {
+   "path": "app/database/import/dingzheng.sqlite",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "app/database/import/question_objectives.csv",
+   "sha256": "d47b649a18fd5fef7ab48c93a4fd2383a08820af51f191e7ba989739476a9e5c",
+   "size": 626
+  },
+  {
+   "path": "app/database/import/标签字典_层级总表.csv",
+   "sha256": "fd9beeabc3d1383491659b0f25f755eb1dabb16b640e71aae57566ec281790a1",
+   "size": 296
+  },
+  {
+   "path": "app/database/usage/使用记录_班级总表.csv",
+   "sha256": "6297bfc5d4330c47723805d551d6d22b5ee23361116c0a08191a15f6a1ee9bde",
+   "size": 157
+  },
+  {
+   "path": "app/database/讲义原件/G-DEMO-01.pdf",
+   "sha256": "adcfe843184257155e8062adf88df6a64998e8de5050d1b33baab0aae77edbbe",
+   "size": 161268
+  },
+  {
+   "path": "app/database/讲义原件/G-DEMO-02.pdf",
+   "sha256": "1531b28e652cf0bf433b70624753738795e497b03e562ca4852a666be1df2502",
+   "size": 312259
+  },
+  {
+   "path": "app/database/讲义原件/G20269901.pdf",
+   "sha256": "3e9dc3c54e6181ac4a42548a78b2ed23bca83a7856581c2a78e9976b87a87939",
+   "size": 19718
+  },
+  {
+   "path": "app/database/讲义原件/G20269902.pdf",
+   "sha256": "1d370b1861f32987da3fc39b66792a1614b00c32f0d737a7d6e8533abd79a5a6",
+   "size": 34742
+  },
+  {
+   "path": "app/database/materials/历史TeX/900001.tex",
+   "sha256": "102db3356ce0543ffebd1a438197fbe32b05a1213798e2cc415a406308267388",
+   "size": 471
+  },
+  {
+   "path": "app/database/materials/历史TeX/900002.tex",
+   "sha256": "fd4079938aac5e9fe0a4e8fcea1b82814a42bad273271aa934b1277437e9e313",
+   "size": 761
+  },
+  {
+   "path": "app/database/materials/历史TeX/900003.tex",
+   "sha256": "5d73b1df0f5e7e4e43ae8efab9218be93a4cdcc4fe852b9bbee4a88c07ab3c1b",
+   "size": 437
+  },
+  {
+   "path": "app/database/materials/历史TeX/900004.tex",
+   "sha256": "1181cbbd2e9c2ed1080c856df0627570ddf1b809871950e33f1a7ab3ce31dbb5",
+   "size": 401
+  },
+  {
+   "path": "app/database/materials/原版PDF/900001.pdf",
+   "sha256": "966c838e687af60b76416951313b3448fef9de9b1071e6f0aa35fdf2115f787e",
+   "size": 16232
+  },
+  {
+   "path": "app/database/materials/原版PDF/900002.pdf",
+   "sha256": "c66e8d0bd39b8bf8fd552330e67ee989f60e46f9541e998c4b22af40499633af",
+   "size": 17286
+  },
+  {
+   "path": "app/database/materials/原版PDF/900003.pdf",
+   "sha256": "5bbd60b5eb6b94aeaa9f75d66a92d39c1f5d39318330955eb238e9dc04b6f3b5",
+   "size": 21412
+  },
+  {
+   "path": "app/database/materials/原版PDF/900004.pdf",
+   "sha256": "cf5e199624878cfcb10f60ecd676557610c9a67d6fbaa39f3a1b1409677e05e5",
+   "size": 16620
+  },
+  {
+   "path": "app/database/materials/原版PDF/索引.json",
+   "sha256": "1a2e98d8b8aa5181995ce5fe0572d6f3f3e4b17af105d3f109fe6bb6e4f7ab4d",
+   "size": 287
+  },
+  {
+   "path": "app/database/materials/原版解答/900001ans.pdf",
+   "sha256": "2c1a096a8b50d6668171a212d2ee7af5cd6dfebaf2f391cd7567daed7eb5cd53",
+   "size": 15541
+  },
+  {
+   "path": "app/database/materials/原版解答/900002ans.pdf",
+   "sha256": "ed274741eff80efc111f21c41a6d8b5b440812b5d307a6f2dbcf8513a192ecb0",
+   "size": 32951
+  },
+  {
+   "path": "app/database/materials/原版解答/900003ans.pdf",
+   "sha256": "c6626d2b31cd55c07403b30fe19cef316a571d34fe841abcc2f65baf1174bf9c",
+   "size": 16639
+  },
+  {
+   "path": "app/database/materials/原版解答/900004ans.pdf",
+   "sha256": "4c360c9d03dc2b036b7e1020068bbd1d03d426c71dc87e8cf36a38b2f4c93cdf",
+   "size": 15680
+  },
+  {
+   "path": "app/database/materials/原版解答/索引.json",
+   "sha256": "31cc608b74a677d99f50f4975352a24c5fa7a8d72079fd4f6c4ccd0f78af9930",
+   "size": 443
+  },
+  {
+   "path": "app/database/materials/排版/字段索引.json",
+   "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+   "size": 4
+  },
+  {
+   "path": "app/database/materials/排版/索引.json",
+   "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+   "size": 4
+  },
+  {
+   "path": "app/database/materials/检索文本/answer.json",
+   "sha256": "cdfa95e9d46a528fec26ade6a9d5c594c6542da802ef502c16f83745bcf0a93e",
+   "size": 221
+  },
+  {
+   "path": "app/database/materials/检索文本/answer_tex.json",
+   "sha256": "663a0b6682385efead4251995c998eb221a7039b2444218df399314e51f7acf5",
+   "size": 1566
+  },
+  {
+   "path": "app/database/materials/检索文本/old.json",
+   "sha256": "0b6378bf7856735b3e9aa5c69ba818753216c6fd0feab12d9f949e26b9c2c11c",
+   "size": 2204
+  },
+  {
+   "path": "app/database/materials/检索文本/tex.json",
+   "sha256": "b9893f5316cd4dd2770fc689ed6a6738841d900c87adafa56cb804ab3a0282c0",
+   "size": 877
+  },
+  {
+   "path": "app/database/import/目标映射/课时目标_zhao.csv",
+   "sha256": "d7129336123af90195581dcfe0bae412686a9ee06d70a377537ed17e4624888b",
+   "size": 508
+  },
+  {
+   "path": "app/config/__pycache__/loader.cpython-314.pyc",
+   "sha256": "ce82d124713bd794271ceba2468a09a53e9478e28f6c5eb4ad4a00e350c26107",
+   "size": 12796
+  },
+  {
+   "path": "app/config/__pycache__/paths.cpython-314.pyc",
+   "sha256": "004a6fd53194ee9d0559252f1eefaa4639949cdfcd2be2b1ee4d2e73853df5ae",
+   "size": 6472
+  },
+  {
+   "path": "app/config/__pycache__/__init__.cpython-314.pyc",
+   "sha256": "8e7d89d356bc988f4a59a00d7eb880a60031b65d3f927cffc287f22df7ac3c4f",
+   "size": 728
+  },
+  {
+   "path": "app/assets/question_images/900001.png",
+   "sha256": "e64b74d7662a5f7acf54bc539aa824bfbd34c81bc52564e6b337c5bedd2e86c8",
+   "size": 27127
+  },
+  {
+   "path": "app/assets/question_images/900002.png",
+   "sha256": "c054eb1685b6bdbad9407f025a1756ab310b1dfad4a851082dd60660891ea66b",
+   "size": 30486
+  },
+  {
+   "path": "app/assets/question_images/900003.png",
+   "sha256": "72e21485b985b1d4d4f1b40066e1f4e10600a8bba936c0d45ea3f5b34048c62b",
+   "size": 43921
+  },
+  {
+   "path": "app/assets/question_images/900004.png",
+   "sha256": "61ba65734e84bccfcfee6a6cf559d3caad4cb3121f673bd2664d29f064d51233",
+   "size": 31114
+  }
+ ],
+ "inputs": {
+  "formal_hashes_cache": "D:\\MathArchive_工程\\evidence\\formal_file_hashes.json"
+ }
+}

@@ -1,5 +1,7 @@
 # MathArchive 2.0
 
+**[下载 Windows x64 便携版](https://github.com/Elio317/MathArchive/releases/download/v2.0.0/MathArchive-2.0.0-Windows-x64.zip)** · [发布说明与校验值](https://github.com/Elio317/MathArchive/releases/tag/v2.0.0)
+
 ## 关于这个项目
 
 本题库几乎完全由 AI 编写。尽管如此，从最初的构想到现在能够勉强拿得出手的样子，也花了我近一个月的时间，前前后后投入了近千元，以及无数个本该用来睡觉的夜晚。
@@ -80,7 +82,13 @@
 
 唯一班级为 2026届高三01班。20 个学生、学号、日期、使用及 480 条单题作答全部虚构，角色名仅供演示。统计指标均由模拟记录计算，不代表学校成绩。示例每题按一次整题作答记分。
 
-### 运行
+### Windows x64 便携版（推荐）
+
+下载上方 ZIP，完整解压到有写入权限的短路径，例如 `D:\MathArchive`。双击 **启动题库.bat**，首次启动会在本地初始化排版环境。无须单独安装 Python、依赖、字体或 XeLaTeX。网页地址为 http://127.0.0.1:18797 。双击 **运行自检.bat** 可检查数据和试排。退出前先下载结果，在运行窗口按 Ctrl+C 停止服务。
+
+GitHub 的 Code → Download ZIP 和自动生成的 Source code 压缩包只含源码及演示数据，不含 runtime 目录。
+
+### 源码版运行
 
 Windows 推荐 Python 3.11 至 3.13，安装完整 MiKTeX 或 TeX Live，确保 xelatex 在 PATH，包括 ctex、TikZ、amsmath、mathrsfs、Latin Modern。首次运行先执行 python -m pip install -r requirements.txt。备用中文字体随包提供，见 fonts/OFL.txt。
 

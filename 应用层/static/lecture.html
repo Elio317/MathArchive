@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烤鸡市mj中学</title>
+<style>
+body {
+font-family: 'Arial', sans-serif;
+max-width: 600px;
+margin: 50px auto;
+padding: 20px;
+background-color: #f5f5f5;
+}
+.container {
+background-color: white;
+padding: 30px;
+border-radius: 8px;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+h1 {
+color: #333;
+text-align: center;
+margin-bottom: 30px;
+}
+.input-group {
+margin-bottom: 20px;
+}
+label {
+display: block;
+margin-bottom: 8px;
+font-weight: bold;
+color: #555;
+}
+input[type="text"] {
+width: 100%;
+padding: 10px;
+border: 1px solid #ddd;
+border-radius: 4px;
+font-size: 16px;
+box-sizing: border-box;
+}
+button {
+background-color: #4CAF50;
+color: white;
+border: none;
+padding: 12px 20px;
+border-radius: 4px;
+cursor: pointer;
+font-size: 16px;
+width: 100%;
+transition: background-color 0.3s;
+}
+button:hover {
+background-color: #45a049;
+}
+.result {
+margin-top: 30px;
+padding: 15px;
+background-color: #e9f7ef;
+border-left: 4px solid #4CAF50;
+border-radius: 4px;
+}
+.result h3 {
+margin-top: 0;
+color: #333;
+}
+.result p {
+font-size: 18px;
+color: #2e7d32;
+margin: 0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>题号查询系统</h1>
+
+<form method="POST">
+<div class="input-group">
+<label for="question_id">题号</label>
+<input type="text" id="question_id" name="question_id" placeholder="请输入题号" required pattern="[0-9]{6}">
+</div>
+
+<button type="submit">查询</button>
+</form>
+
+
+<div class="result">
+<h3>查询结果:</h3>
+<p></p><table>
+<thead><tr><th>题号</th><th>讲义编号</th><th>类别</th><th>名称</th><th>板块</th><th>位置</th></tr></thead>
+<tbody></tbody></table>
+</div>
+
+</div>
+<script src="/static/app.js"></script></body>
+</html>

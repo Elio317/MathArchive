@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烤鸡市mj中学</title>
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background-color: #f5f7fa;
+color: #333;
+line-height: 1.6;
+padding: 2rem;
+max-width: 800px;
+margin: 0 auto;
+}
+
+.container {
+background: white;
+border-radius: 12px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+padding: 2.5rem;
+}
+
+h1 {
+color: #2c3e50;
+margin-bottom: 1.5rem;
+font-size: 1.8rem;
+text-align: center;
+padding-bottom: 1rem;
+border-bottom: 2px solid #3498db;
+}
+
+.form-group {
+margin-bottom: 1.2rem;
+}
+
+label {
+display: block;
+margin-bottom: 0.5rem;
+color: #555;
+font-weight: 500;
+}
+
+input[type="text"] {
+width: 100%;
+padding: 0.8rem;
+border: 1px solid #ddd;
+border-radius: 6px;
+font-size: 1rem;
+transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+outline: none;
+border-color: #3498db;
+box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.white-text {
+background-color: white;
+color: white;
+font-size: 1px;
+width: 100%;
+height: 40px;
+}
+
+.radio-group {
+display: flex;
+flex-direction: column;
+gap: 0.8rem;
+margin: 1rem 0;
+}
+
+.radio-option {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+cursor: pointer;
+}
+
+.radio-option input {
+width: auto;
+}
+
+.hint {
+color: #e74c3c;
+font-size: 0.9rem;
+margin: 0.5rem 0 1.5rem;
+font-style: italic;
+}
+
+.radio-group-inline {
+display: flex;
+flex-direction: row;
+gap: 1.5rem;
+margin: 0.8rem 0;
+}
+
+button {
+background-color: #3498db;
+color: white;
+border: none;
+padding: 0.9rem 1.5rem;
+border-radius: 6px;
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.3s ease;
+width: 100%;
+margin-top: 1rem;
+}
+
+button:hover {
+background-color: #2980b9;
+}
+
+@media (max-width: 600px) {
+.container {
+padding: 1.5rem;
+}
+
+h1 {
+font-size: 1.5rem;
+}
+}
+
+/* 加载状态样式 */
+.loading-overlay {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(255, 255, 255, 0.9);
+justify-content: center;
+align-items: center;
+z-index: 1000;
+flex-direction: column;
+}
+
+.loading-spinner {
+width: 60px;
+height: 60px;
+border: 6px solid #f3f3f3;
+border-top: 6px solid #3498db;
+border-radius: 50%;
+animation: spin 1.5s linear infinite;
+}
+
+.loading-text {
+margin-top: 25px;
+font-size: 1.3rem;
+color: #333;
+text-align: center;
+}
+
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>请输入试卷ID(如 J20240501 等)<br>或题号序列(如 008417,008456,008811 等)</h1>
+<form id="mainForm" method="POST">
+<div class="form-group">
+<label for="pid">ID:</label>
+<input type="text" id="pid" name="pid" autocomplete="off" required>
+</div>
+
+<div class="form-group">
+<label for="database">题库:</label>
+<select id="database" name="database" style="width:100%;padding:0.8rem;border:1px solid #ddd;border-radius:6px;font-size:1rem;" disabled>
+<option value="tiku" selected>主题库 (tiku)</option>
+</select>
+</div>
+
+<div class="hint" id="hint">请用英文输入法!!!</div>
+
+<div class="form-group">
+<p>版本选择：</p>
+<div class="radio-group">
+<label class="radio-option">
+<input type="radio" name="version" value="teacher" checked> 教师版
+</label>
+<label for="grade">
+<input type="text" id="届别或班级" name="grade" autocomplete="off" placeholder="请输入班级, 逗号分隔(如: 2026届高三01班, 2025届), 默认全部">
+</label>
+<label class="radio-option">
+<input type="radio" name="version" value="teacher_simple"> 教师版(精简使用记录)
+</label>
+<label class="radio-option">
+<input type="radio" name="version" value="teacher_sols"> 教师版(仅答案与解答)
+</label>
+<label class="radio-option">
+<input type="radio" name="version" value="withanswer"> 仅题目和答案
+</label>
+<label class="radio-option">
+<input type="radio" name="version" value="student"> 学生版
+</label>
+</div>
+</div>
+
+<div class="form-group">
+<label for="space">题后空间:</label>
+<input type="text" id="space" name="space" autocomplete="off" placeholder="请输入数字, 默认0">
+<div class="radio-group radio-group-inline">
+<p> 文字字体: </p>
+<label class="radio-option">
+<input type="radio" name="font_scale" value="10" checked> 正常
+</label>
+<label class="radio-option">
+<input type="radio" name="font_scale" value="11"> 稍大
+</label>
+<label class="radio-option">
+<input type="radio" name="font_scale" value="12"> 大
+</label>
+</div>
+<label class="radio-option" style="margin-top: 0.8rem;">
+<input type="checkbox" id="seperatepage" name="seperatepage"> 每题一页
+</label>
+</div>
+
+<button type="submit">提交</button>
+</form>
+
+</div>
+
+<div class="loading-overlay" id="loadingOverlay">
+<div class="loading-spinner"></div>
+<div class="loading-text">正在处理，请稍候...</div>
+</div>
+
+<script src="/static/app.js"></script></body>
+</html>

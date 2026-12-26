@@ -1,0 +1,58 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=595.28bp,paperheight=841.89bp,left=57.6bp,right=57.605bp,top=72bp,bottom=67bp]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\setmainfont{Latin Modern Roman}
+\setCJKmainfont[BoldFont=SimHei]{STZhongsong}
+\newCJKfontfamily\KJhei{SimHei}
+\usepackage{amsmath,amssymb,mathrsfs,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows,calc,intersections,patterns,decorations.pathreplacing,angles,quotes,positioning,shapes.geometric}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{10bp}
+\setlength{\emergencystretch}{\textwidth}
+\newsavebox{\KJformula}
+\newcommand{\KJinline}[1]{\allowbreak\begingroup
+\sbox{\KJformula}{#1}%
+\ifdim\wd\KJformula>.98\linewidth
+\resizebox{.98\linewidth}{!}{\usebox{\KJformula}}%
+\else\usebox{\KJformula}\fi\endgroup\allowbreak}
+\raggedbottom
+\definecolor{KJremark}{HTML}{008033}
+\definecolor{KJanswer}{HTML}{FF0000}
+\definecolor{KJsolution}{HTML}{AD1453}
+\definecolor{KJrate}{HTML}{006960}
+\definecolor{KJclass}{HTML}{365C88}
+\definecolor{KJusage}{HTML}{536376}
+\definecolor{KJinfo}{HTML}{604882}
+\definecolor{KJtags}{HTML}{8099CC}
+\newcommand{\KJbody}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\KJtitle}[1]{\noindent\hbox to\linewidth{\hfil{\fontsize{12bp}{15bp}\selectfont\bfseries\KJhei #1}\hfil}\par\vskip22bp}
+\newcommand{\KJsection}[2]{\vskip10bp\noindent
+  \makebox[19.9bp][l]{\KJhei #1}{\KJhei #2}\par\nobreak\vskip11bp\nobreak}
+\newenvironment{KJquestion}{\begin{list}{}{\setlength{\leftmargin}{24.907bp}%
+  \setlength{\rightmargin}{0bp}\setlength{\labelsep}{7.7bp}%
+  \setlength{\labelwidth}{17.207bp}\setlength{\topsep}{0bp}%
+  \setlength{\parsep}{0bp}\setlength{\itemsep}{0bp}}\item[]}{\end{list}\par\vskip10bp}
+\newcommand{\KJnumber}[2]{\llap{\makebox[17.207bp][r]{#1.}\hskip7.7bp}#2}
+\newcommand{\KJfield}[3]{\par\noindent#1\kern1bp:\kern4bp{\color{#2}#3}\par}
+\providecommand{\blank}[1]{\underline{\hbox to #1pt{}}}
+\providecommand{\bracket}[1]{(\hbox to #1pt{})}
+\providecommand{\beizhu}[1]{\colorbox{cyan!30}{\parbox{0.9\textwidth}{#1}}}
+\AddToHook{shipout/background}{\special{pdf:code /KJBody BMC q \ifcsname KJfit\thepage\endcsname\csname KJfit\thepage\endcsname\fi}}
+\AddToHook{shipout/foreground}{\special{pdf:code Q EMC /KJForeground BMC}}
+\newcommand{\KJfolio}{\put(537.675bp,-43.5bp){\makebox[0pt][r]{-- \thepage\ of \KJtotal\ --}}}
+\newcommand{\KJhead}[1]{%
+  \AddToHook{shipout/foreground}{%
+    \ifdefined\KJdraft\else
+    \color{black}\KJbody{10}{12}%
+    \ifodd\value{page}\put(57.6bp,-43.5bp){烤鸡市mj中学}\fi
+    \put(297.6375bp,-43.5bp){\makebox[0pt][c]{#1}}%
+    \ifdefined\KJfast\else\KJfolio\fi%
+    \put(57.6bp,-47.49225bp){\color{black}\rule{480.075bp}{.3985bp}}%
+    \fi\special{pdf:code EMC}}}
+\providecommand{\KJtotal}{?}
+\makeatletter
+\AddToHook{enddocument/afterlastpage}{%
+  \if@filesw\immediate\write\@auxout{\string\gdef\string\KJtotal{\number\value{page}}}\fi}
+\makeatother

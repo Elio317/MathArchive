@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>烤鸡市mj中学</title><link rel="stylesheet" href="/static/home.css"><link rel="stylesheet" href="/static/settings.css">
+<body><script src="/static/theme.js"></script>
+<main class="Container">
+<h1 class="HeadlineTitle">Settings</h1><p class="HeadlineSubtitle"><a href="/">Go back</a></p>
+<div class="Settings"><nav class="SettingsNav">
+<a class="SettingsNavLink" href="/settings">Theme</a>
+<a class="SettingsNavLink" href="/settings/app">App</a>
+</nav>
+<section class="SettingsContent">
+<div id="theme"><h2 class="SettingsHeadline">App themes</h2><div class="ThemerGrid"></div></div>
+<div id="app" hidden>
+<h2 class="SettingsHeadline">Authentication</h2>
+<div class="InputGroup"><label for="password">Password</label><input id="password" type="password" disabled autocomplete="off">
+<span>See <a href="https://github.com/pawelmalak/flame/wiki/Authentication" target="_blank" rel="noreferrer">project wiki</a> to read more about authentication</span></div>
+<div class="InputGroup"><label for="duration">Session duration</label><select id="duration" disabled><option>1 hour</option><option>1 day</option><option>2 weeks</option><option>1 month</option><option>1 year</option></select></div>
+<button class="Button" disabled>Login</button><p class="text">本机版未启用 Flame 账号认证。</p>
+<hr class="separator"><h2 class="SettingsHeadline">App version</h2>
+<p class="text"><a href="https://github.com/pawelmalak/flame" target="_blank" rel="noreferrer">Flame</a> version 2.4.0 · Paweł Malak</p>
+<p class="text">See changelog <a href="https://github.com/pawelmalak/flame/blob/master/CHANGELOG.md" target="_blank" rel="noreferrer">here</a> · <a href="https://github.com/pawelmalak/flame/issues" target="_blank" rel="noreferrer">留言与反馈</a></p>
+</div></section></div></main>
+<script>
+const appPage=location.pathname==='/settings/app'
+document.getElementById('theme').hidden=appPage
+document.getElementById('app').hidden=!appPage
+document.querySelectorAll('.SettingsNavLink')[+appPage].classList.add('SettingsNavLinkActive')
+fetch('/static/themes.json').then(r=>r.json()).then(data=>{
+ for(const t of data.themes){
+ const b=document.createElement('div');b.className='ThemePreview';b.tabIndex=0;b.setAttribute('role','button')
+ b.innerHTML='<div class="ColorsPreview"></div><p></p>';b.lastChild.textContent=t.name
+ for(const k of ['background','primary','accent']){const span=document.createElement('div');span.className='ColorPreview';span.style.backgroundColor=t.colors[k];b.firstChild.append(span)}
+ b.onclick=()=>theme(t.colors);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}}
+ document.querySelector('.ThemerGrid').append(b)
+ }
+})
+</script></body></html>

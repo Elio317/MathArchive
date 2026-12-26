@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烤鸡市mj中学</title>
+<style>
+* { box-sizing: border-box; }
+body {
+font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+background: #f4f6f8;
+color: #24303c;
+margin: 0;
+padding: 24px 14px 60px;
+line-height: 1.7;
+}
+.container {
+max-width: 980px;
+margin: 0 auto;
+}
+.card {
+background: #fff;
+border-radius: 12px;
+box-shadow: 0 3px 18px rgba(31, 45, 61, .08);
+padding: 24px;
+margin-bottom: 20px;
+}
+h1 { margin-top: 0; font-size: 24px; }
+.generated h2 { font-size: 19px; margin: 0 0 12px; color: #33475b; }
+.generated img {
+display: block;
+max-width: 100%;
+height: auto;
+margin: 14px auto;
+border: 1px solid #e5e9ee;
+border-radius: 6px;
+}
+.generated a {
+display: inline-block;
+margin: 8px 14px 8px 0;
+color: #1769aa;
+text-decoration: none;
+}
+.generated a:hover { text-decoration: underline; }
+.grade-card {
+border: 2px solid #d9e8ff;
+background: linear-gradient(180deg, #fbfdff 0%, #f3f8ff 100%);
+}
+.grade-card h2 { margin-top: 0; color: #14558d; }
+.dev-notice {
+margin: 0 0 16px;
+padding: 11px 14px;
+border: 1px solid #f0d48a;
+border-radius: 8px;
+background: #fff8e1;
+color: #8a6100;
+font-size: 14px;
+font-weight: 600;
+}
+.grade-card p { color: #516171; }
+.form-row {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+align-items: center;
+margin-top: 16px;
+}
+input[type="file"] {
+flex: 1 1 320px;
+padding: 12px;
+border: 1px dashed #8eb8e6;
+border-radius: 8px;
+background: #fff;
+font-size: 15px;
+}
+input[type="text"] {
+flex: 0 1 220px;
+padding: 11px 12px;
+border: 1px solid #b9cee3;
+border-radius: 8px;
+background: #fff;
+font-size: 15px;
+}
+input[type="text"]:focus {
+outline: none;
+border-color: #1769aa;
+box-shadow: 0 0 0 3px rgba(23, 105, 170, .12);
+}
+.fixed-pid {
+margin: 12px 0 4px;
+color: #24577f;
+font-size: 15px;
+}
+.field-label {
+display: block;
+margin: 14px 0 6px;
+color: #33475b;
+font-size: 14px;
+font-weight: 600;
+}
+button {
+border: none;
+border-radius: 8px;
+padding: 12px 22px;
+background: #1769aa;
+color: #fff;
+font-size: 16px;
+cursor: pointer;
+}
+button:hover { background: #115184; }
+button:disabled { opacity: .65; cursor: wait; }
+.hint { margin-top: 10px; font-size: 13px; color: #7a8794; }
+.back { color: #1769aa; text-decoration: none; }
+.overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(255, 255, 255, .88);
+z-index: 999;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+gap: 14px;
+}
+.overlay.show { display: flex; }
+.spinner {
+width: 52px;
+height: 52px;
+border: 5px solid #e4edf7;
+border-top-color: #1769aa;
+border-radius: 50%;
+animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.overlay-text { color: #24435f; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h1>生成结果</h1>
+<div class="generated"></div><a class="back" href="/single">← 返回题号查询</a>
+</div>
+
+</div>
+
+<script src="/static/app.js"></script></body>
+</html>

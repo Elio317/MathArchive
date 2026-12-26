@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>烤鸡市mj中学</title>
+
+    <style>
+
+        body {
+
+            font-family: 'Microsoft YaHei', sans-serif;
+
+            background-color: #f5f5f5;
+
+            margin: 0;
+
+            padding: 20px;
+
+            color: #333;
+
+            line-height: 1.6;
+
+        }
+
+        .container {
+
+            max-width: 500px;
+
+            margin: 30px auto;
+
+            background-color: white;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+
+        }
+
+        h1 {
+
+            color: #2c3e50;
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+            padding-bottom: 15px;
+
+            border-bottom: 1px solid #eee;
+
+        }
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+
+            color: #555;
+
+        }
+
+        input[type="text"] {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 5px;
+
+            font-size: 16px;
+
+            box-sizing: border-box;
+
+            transition: border-color 0.3s;
+
+        }
+
+        input[type="text"]:focus {
+
+            border-color: #3498db;
+
+            outline: none;
+
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+
+        }
+
+        .radio-group {
+
+            margin: 20px 0;
+
+        }
+
+        .radio-option {
+
+            margin-bottom: 12px;
+
+            padding: 10px;
+
+            border: 1px solid #eee;
+
+            border-radius: 5px;
+
+            transition: background-color 0.2s;
+
+        }
+
+        .radio-option:hover {
+
+            background-color: #f9f9f9;
+
+        }
+
+        .radio-option label {
+
+            font-weight: normal;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+        }
+
+        .radio-option input[type="radio"] {
+
+            margin-right: 10px;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            background-color: #3498db;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 5px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: background-color 0.3s;
+
+        }
+
+        button:hover {
+
+            background-color: #2980b9;
+
+        }
+
+        button:disabled {
+
+            background-color: #95a5a6;
+
+            cursor: not-allowed;
+
+        }
+
+        .loading-overlay {
+
+            display: none;
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background-color: rgba(255, 255, 255, 0.9);
+
+            z-index: 1000;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-direction: column;
+
+        }
+
+        .spinner {
+
+            border: 5px solid #f3f3f3;
+
+            border-top: 5px solid #3498db;
+
+            border-radius: 50%;
+
+            width: 50px;
+
+            height: 50px;
+
+            animation: spin 1s linear infinite;
+
+            margin-bottom: 20px;
+
+        }
+
+        @keyframes spin {
+
+            0% { transform: rotate(0deg); }
+
+            100% { transform: rotate(360deg); }
+
+        }
+
+        .loading-text {
+
+            font-size: 18px;
+
+            color: #2c3e50;
+
+        }
+
+        .error-message {
+
+            color: #e74c3c;
+
+            margin-top: 15px;
+
+            padding: 10px;
+
+            border-radius: 5px;
+
+            background-color: #fadbd8;
+
+            display: none;
+
+        }
+
+        .notice-banner {
+
+            background-color: #fff3cd;
+
+            border: 2px solid #ffc107;
+
+            border-radius: 8px;
+
+            padding: 15px;
+
+            margin-bottom: 20px;
+
+            color: #856404;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+        }
+
+        .notice-banner strong {
+
+            font-size: 17px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+<h1>学生错题组卷</h1><p>虚构数据 · 试试搜索安柏</p>
+<form autocomplete="off"><div class="form-group"><label for="sid">学号或姓名</label>
+<input type="text" id="sid" maxlength="32" required placeholder="输入学号、姓名或部分姓名"></div>
+<button type="submit">查询学生</button></form>
+<p id="notice" role="status"></p><div id="people" class="radio-group"></div>
+<button id="more" hidden>显示更多学生</button>
+<section id="selected" hidden><p id="identity"></p><p id="count"></p>
+<div id="actions" hidden><div class="buttons"><button id="all">选择全部历史错题</button><button id="clear">取消全部</button></div>
+<button id="send">送入组卷</button><div id="rows"></div><div class="buttons"><button id="prev">上页</button><button id="next">下页</button></div>
+</div></section></div>
+<style>.buttons{display:flex;gap:12px;margin:14px 0}#people label,#rows label{display:block;cursor:pointer;font-weight:400;overflow-wrap:anywhere}#people small{display:block;padding-left:24px}#rows label{padding:10px 0;border-bottom:1px solid #eee}#identity{font-weight:bold}#people .radio-option{margin-bottom:10px}#notice{color:#555}</style>
+<script src="/static/app.js"></script><script src="/static/wrong.js"></script></body></html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烤鸡市mj中学</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+background: #f5f5f5;
+padding: 20px;
+}
+
+.container {
+max-width: 1400px;
+margin: 0 auto;
+background: white;
+border-radius: 8px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+padding: 24px;
+}
+
+h1 {
+color: #333;
+margin-bottom: 20px;
+padding-bottom: 10px;
+border-bottom: 2px solid #e0e0e0;
+}
+
+.toolbar {
+display: flex;
+gap: 12px;
+margin-bottom: 20px;
+flex-wrap: wrap;
+align-items: center;
+padding: 16px;
+background: #fafafa;
+border-radius: 6px;
+}
+
+.database-selector {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+select, input[type="text"] {
+padding: 8px 12px;
+border: 1px solid #d9d9d9;
+border-radius: 4px;
+font-size: 14px;
+}
+
+select:focus, input[type="text"]:focus {
+outline: none;
+border-color: #40a9ff;
+}
+
+button {
+padding: 8px 16px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+font-size: 14px;
+transition: all 0.3s;
+}
+
+.btn-primary {
+background: #1890ff;
+color: white;
+}
+
+.btn-primary:hover {
+background: #40a9ff;
+}
+
+.btn-danger {
+background: #ff4d4f;
+color: white;
+}
+
+.btn-danger:hover {
+background: #ff7875;
+}
+
+.conditions-panel {
+margin-bottom: 20px;
+}
+
+.condition-row {
+display: flex;
+gap: 12px;
+align-items: center;
+margin-bottom: 8px;
+padding: 12px;
+background: #f6ffed;
+border: 1px solid #b7eb8f;
+border-radius: 4px;
+}
+
+.condition-row.excluded {
+background: #fff2f0;
+border-color: #ffccc7;
+}
+
+.condition-row input[type="checkbox"] {
+width: 18px;
+height: 18px;
+cursor: pointer;
+}
+
+.regex-input {
+flex: 1;
+min-width: 200px;
+}
+
+.stats {
+display: inline-block;
+padding: 4px 12px;
+background: #e6f7ff;
+border: 1px solid #91d5ff;
+border-radius: 4px;
+color: #096dd9;
+font-weight: 500;
+}
+
+.main-content {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+margin-top: 20px;
+}
+
+@media (max-width: 1024px) {
+.main-content {
+grid-template-columns: 1fr;
+}
+}
+
+.panel {
+border: 1px solid #e0e0e0;
+border-radius: 6px;
+overflow: hidden;
+}
+
+.panel-header {
+padding: 12px 16px;
+background: #fafafa;
+border-bottom: 1px solid #e0e0e0;
+font-weight: 500;
+color: #333;
+}
+
+.panel-body {
+padding: 16px;
+max-height: 500px;
+overflow-y: auto;
+}
+
+.result-list {
+list-style: none;
+}
+
+.result-item {
+padding: 10px 12px;
+border-bottom: 1px solid #f0f0f0;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.result-item:hover {
+background: #e6f7ff;
+}
+
+.result-item.selected {
+background: #bae7ff;
+}
+
+.result-id {
+font-weight: 600;
+color: #1890ff;
+margin-right: 8px;
+}
+
+.result-content {
+color: #666;
+font-size: 13px;
+}
+
+.result-origin {
+color: #999;
+font-size: 12px;
+margin-top: 4px;
+}
+
+textarea {
+width: 100%;
+min-height: 100px;
+padding: 12px;
+border: 1px solid #d9d9d9;
+border-radius: 4px;
+font-family: monospace;
+font-size: 13px;
+resize: vertical;
+}
+
+.image-modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.8);
+z-index: 1000;
+justify-content: center;
+align-items: center;
+}
+
+.image-modal.active {
+display: flex;
+}
+
+.image-modal img {
+max-width: 90%;
+max-height: 90%;
+border-radius: 4px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.image-modal .close-btn {
+position: absolute;
+top: 20px;
+right: 40px;
+color: white;
+font-size: 36px;
+cursor: pointer;
+}
+
+.loading {
+display: inline-block;
+width: 20px;
+height: 20px;
+border: 3px solid #f3f3f3;
+border-top: 3px solid #3498db;
+border-radius: 50%;
+animation: spin 1s linear infinite;
+vertical-align: middle;
+margin-right: 8px;
+}
+
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+.checkbox-label {
+display: flex;
+align-items: center;
+gap: 6px;
+cursor: pointer;
+user-select: none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎯 题号筛选器</h1>
+
+<div class="toolbar">
+<div class="database-selector">
+<label>数据库：</label>
+<select id="databaseSelect" disabled>
+<option value="tiku" selected>tiku</option>
+</select>
+</div>
+
+<span class="stats" id="totalCount">总题数: 加载中...</span>
+
+<div style="flex: 1;"></div>
+
+<button class="btn-primary" onclick="executeSearch()">🔍 执行筛选</button>
+<button class="btn-danger" onclick="clearAll()">🗑️ 清空条件</button>
+</div>
+
+<div class="conditions-panel">
+<div id="conditionsList"></div>
+<button class="btn-primary" onclick="addCondition()" style="margin-top: 8px;">➕ 添加条件</button>
+</div>
+
+<div style="margin-bottom: 12px;">
+<label style="font-weight: 500; color: #666;">基础题号限制（可选）：</label>
+<input type="text" id="basicIdExp" placeholder="例如: 100001-100100,100200" style="width: 300px; margin-left: 8px;">
+</div>
+
+<div class="main-content">
+<div class="panel">
+<div class="panel-header">
+筛选结果
+<span id="resultCount" style="color: #999; font-weight: normal;"></span>
+</div>
+<div class="panel-body">
+<ul class="result-list" id="resultList">
+<li style="color: #999; text-align: center; padding: 40px;">点击"执行筛选"查看结果</li>
+</ul>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-header">题号表达式</div>
+<div class="panel-body">
+<textarea id="resultExpression" readonly placeholder="筛选结果将显示在这里..."></textarea>
+</div>
+</div>
+</div>
+</div>
+
+<div class="image-modal" id="imageModal" onclick="closeImage()">
+<span class="close-btn">×</span>
+<img id="previewImage" src="" alt="题目图片">
+</div>
+
+<script src="/static/conditions.js"></script><script src="/static/app.js"></script><script src="/static/filter.js"></script></body>
+</html>

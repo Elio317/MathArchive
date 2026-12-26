@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>烤鸡市mj中学</title><link rel="stylesheet" href="/static/home.css">
+<link rel="stylesheet" href="/static/settings.css"><style>
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.credit{margin-top:auto;display:flex;justify-content:center;padding:20px 0 calc(20px + env(safe-area-inset-bottom))}
+.credit a{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:color-mix(in srgb,var(--color-primary) 7%,transparent);font-size:13px;line-height:17px;opacity:.74;transition:opacity .2s,background .2s}
+.credit a:hover,.credit a:focus-visible{opacity:1;background:color-mix(in srgb,var(--color-primary) 13%,transparent)}
+</style><main class="Container">
+<div aria-hidden="true" class="SearchBar" style="height:38px;pointer-events:none;user-select:none"></div>
+<header class="Header"><p></p><a class="SettingsLink" href="/settings">Go to Settings</a><div class="HeaderMain"><h1></h1></div></header>
+<h2 class="SectionHeadline">烤鸡市mj中学 · 演示题库</h2><p>学生、班级使用和成绩均为虚构数据</p><div class="AppGrid"></div></main><a class="SettingsButton" aria-label="设置" href="/settings"><svg class="Icon" viewBox="0 0 24 24" fill="var(--color-background)" aria-hidden="true"><path d="M12 8.5A3.5 3.5 0 1 1 12 15.5A3.5 3.5 0 1 1 12 8.5M19.43 12.98C19.47 12.66 19.5 12.34 19.5 12S19.47 11.33 19.43 11L21.54 9.37C21.73 9.22 21.78 8.95 21.66 8.73L19.66 5.27C19.54 5.05 19.27 4.96 19.05 5.05L16.56 6.05C16.04 5.66 15.5 5.32 14.87 5.07L14.5 2.42C14.46 2.18 14.25 2 14 2H10C9.75 2 9.54 2.18 9.5 2.42L9.13 5.07C8.5 5.32 7.96 5.66 7.44 6.05L4.95 5.05C4.73 4.96 4.46 5.05 4.34 5.27L2.34 8.73C2.21 8.95 2.27 9.22 2.46 9.37L4.57 11C4.53 11.33 4.5 11.66 4.5 12S4.53 12.66 4.57 12.98L2.46 14.63C2.27 14.78 2.21 15.05 2.34 15.27L4.34 18.73C4.46 18.95 4.73 19.03 4.95 18.95L7.44 17.94C7.96 18.34 8.5 18.68 9.13 18.93L9.5 21.58C9.54 21.82 9.75 22 10 22H14C14.25 22 14.46 21.82 14.5 21.58L14.87 18.93C15.5 18.67 16.04 18.34 16.56 17.94L19.05 18.95C19.27 19.03 19.54 18.95 19.66 18.73L21.66 15.27C21.78 15.05 21.73 14.78 21.54 14.63L19.43 12.98Z"/></svg></a><script src="/static/theme.js"></script>
+<script>
+function tick(){const now=new Date(),h=now.getHours()
+document.querySelector('p').textContent=now.toLocaleDateString('zh-CN',{dateStyle:'full'})
+document.querySelector('h1').textContent=h<6?'夜深了':h<12?'早上好':h<18?'下午好':'晚上好'
+document.querySelector('h1').textContent+='！'}
+tick();setInterval(tick,30000)
+const grid=document.querySelector('.AppGrid')
+for(const [url,title,path] of [
+['single','单题查询','M9 3a6 6 0 1 0 .01 0M14 14l7 7'],
+['group','题库网页（组卷）','M6 3h11l4 4v14H6z M10 10h7M10 14h7M10 18h5M2 6v14'],
+['filter','题库筛选','M2 4h20l-8 9v8l-4-2v-6z'],
+['wrong','学生错题组卷','M4 3h16v18H4z M8 8l8 8M16 8l-8 8'],
+['tasks','任务列表','M8 5h13M8 12h13M8 19h13M2 5l1 1 2-2M2 12l1 1 2-2M2 19l1 1 2-2'],
+['monitor','数据监控','M3 3v18h18M7 17v-5M12 17V5M17 17V9'],
+['lecture','讲义题库查询','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15']]){
+grid.insertAdjacentHTML('beforeend','<a class="AppCard" href="/'+url+'"><svg class="AppCardIcon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="'+path+'"/></svg><div class="AppCardDetails"><h5>'+title+'</h5><span>'+location.host+'/'+url+'</span></div></a>')
+}
+</script></html>

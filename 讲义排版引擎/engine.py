@@ -513,7 +513,7 @@ class Job:
             if inline:
                 line=r"\begingroup"+"\n"+deps+"\n"+r"\color{KJsolution}"+ "\n"+body+"\n"+r"\par\endgroup"
         else:
-            line=self.pdf(q,k,item)
+            line=("" if inline else self.field(k,"",COLORS[k])+"\n")+self.pdf(q,k,item)
         self.materials.append(dict(qid=q,field=k,source=item["source"],scope=scope))
         return prefix+line
 

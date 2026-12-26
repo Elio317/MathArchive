@@ -80,6 +80,7 @@ def dashboard(b):
         sum(distinct_sid_date) days,sum(day_conflict) conflicts,sum(raw_count>0) covered,
         sum(day_conflict>0) conflict_questions,sum(distinct_sid_date-day_conflict between 1 and 3) tiny
         from question_stat''')
+    stat={k:v or 0 for k,v in stat.items()}
     codes=b._rows('select kind,count(*) n from teaching_goal group by kind')
     cats=b._rows('select lecture_cat category,count(*) n from lecture group by lecture_cat order by n desc')
     cohorts=b._rows('''select c.grad_year year,count(distinct c.class_name) classes,count(distinct u.question_id) questions,

@@ -27,7 +27,7 @@ def deep(c):
  a.scores_raw is not r.scores or a.date_raw is not r.exam_date limit 1''').fetchone()
  require(not diff,'原始订正映射有差异，作答ID '+str(diff))
  print('核对逐小题位置、得分和总量…',flush=True)
- require(scalar('select sum(sub_count) from attempt_raw')==scalar('select count(*) from sub_question'),'小题总量不平衡')
+ require(scalar('select coalesce(sum(sub_count),0) from attempt_raw')==scalar('select count(*) from sub_question'),'小题总量不平衡')
  diff=c.execute("""select s.attempt_id from sub_question s left join attempt_raw a on s.attempt_id=a.id
  where a.id is null or s.qid is not a.qid or s.sid is not a.sid or s.src_id is not a.src_id or s.sub_idx not between 0 and a.sub_count-1
  or s.score_num is not json_extract(a.scores_norm,'$['||s.sub_idx||']') limit 1""").fetchone()

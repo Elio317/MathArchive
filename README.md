@@ -1,6 +1,14 @@
 # MathArchive 2.0
 
-**[下载 Windows x64 便携版](https://github.com/Elio317/MathArchive/releases/download/v2.0.1/MathArchive-2.0.1-Windows-x64.zip)** · [发布说明与校验值](https://github.com/Elio317/MathArchive/releases/tag/v2.0.1)
+**[下载 Windows x64 便携版](https://github.com/Elio317/MathArchive/releases/download/v2.1.0/MathArchive-2.1.0-Windows-x64.zip)** · [发布说明与校验值](https://github.com/Elio317/MathArchive/releases/tag/v2.1.0)
+
+## 2.1 本地导入
+
+把 `900001.png`、`900001.答案.tex`、`900001.解答.pdf` 等放进 **本地导入** 文件夹。启动题库时自动检查，也可以在服务关闭后双击 **更新题库.bat**。支持图片或单页 PDF 题干、分栏目 TeX 与多页 PDF。只使用可信文件。已有用户请先备份，解压到新目录，避免覆盖个人数据。
+
+**一键清除演示班级.bat** 仅删除内置虚构班级、学生、成绩及其统计，保留 24 道题、本地新增资料、清洗库结构和查询接口。下文人数和作答数均指初始演示状态。
+
+[导入命名、清洗层、空数据行为、备份与接口文档](接口说明.md)
 
 ## 关于这个项目
 

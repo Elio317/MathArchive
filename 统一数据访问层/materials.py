@@ -31,7 +31,14 @@ class Assets:
  def health(self):return dict(run='demo',rule='demo',image_index=True,materials='本地示例')
  def _material(self,q,k,mode='summary',group=None):
   row=self._src[0].execute('select data from 现行补充内容 where 题号=? and 类别=?',(q,k)).fetchone()
-  return json.loads(row[0]) if row else dict(status='missing',source=None)
+  if row:return json.loads(row[0])
+  ix=self._src[1]
+  if ix.execute("select 1 from 已核验 where qid=? and kind=? and selected=1",(q,k)).fetchone():
+   result=dict(status='ok',source='PDF',scope=None)
+   if mode!='summary':
+    result['data']=ix.execute('select body from local_pdf where qid=? and kind=?',(q,k)).fetchone()[0]
+   return result
+  return dict(status='missing',source=None)
 
  def _picture(self, q, data=False):
      if self._images is None:

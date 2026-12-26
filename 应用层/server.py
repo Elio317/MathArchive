@@ -270,7 +270,6 @@ def pages(page:str='index'):
     return FileResponse(ROOT/'static'/(page+'.html'))
 
 if __name__=='__main__':
-    if '--open' in sys.argv: threading.Timer(1.5,lambda:webbrowser.open(URL)).start()
     service=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=18797,access_log=False))
     def watch():
         while not service.should_exit:
@@ -280,4 +279,8 @@ if __name__=='__main__':
                 return
             time.sleep(.3)
     threading.Thread(target=watch,daemon=True).start()
-    service.run()
+    from local_update import exclusive,update
+    with exclusive():
+        update()
+        if '--open' in sys.argv: threading.Timer(1.5,lambda:webbrowser.open(URL)).start()
+        service.run()

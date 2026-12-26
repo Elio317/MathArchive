@@ -9,3 +9,10 @@ __pycache__/
 *.pdf
 
 /runtime/
+
+.local.lock
+.pending.json
+本地记录.json
+本地备份/
+本地导入/**
+!本地导入/使用说明.txt

@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 import uvicorn
 
 ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT.parent))
+sys.path[:0]=[str(ROOT),str(ROOT.parent)]
 from 统一数据访问层.bank import source_display
 from 统一数据访问层 import session
 from 讲义排版引擎 import generate,status
@@ -29,6 +29,8 @@ URL='http://127.0.0.1:18797'
 app=FastAPI(openapi_url=None,docs_url=None,redoc_url=None)
 pool=ThreadPoolExecutor(2)
 jobs={}
+from wiki import router as wiki_routes
+app.include_router(wiki_routes)
 app.mount('/static',StaticFiles(directory=ROOT/'static'))
 
 @app.middleware('http')
@@ -75,24 +77,30 @@ def draft(d:dict):
     expr=d.get('expr','').strip().upper()
     if not re.fullmatch('[A-Z][0-9]{8}',expr):raise ValueError('无效 ID 或无板块组成，请填写讲义编号')
     job=Job(Spec.parse(choice(expr)),WORK)
-    with session() as b:
+    with session(data_only=True) as b:
         try:no,title,parts=job.sections(b)
         except ValueError as e:raise ValueError('无效 ID 或无板块组成 · '+str(e))
         return dict(title=title,parts=parts,issues=job.issues)
 
 @app.get('/relations/{q}')
 def relations(q:str):
-    with session() as b:
-        return b.detail(q,materials=False)['lectures']
+    with session(data_only=True) as b:
+        item=b.detail(q,materials=False)
+        if not item:raise HTTPException(404,'题号不存在')
+        return item['lectures']
 
 @app.get('/image/{q}')
 def image(q:str):
-    with session() as b:
-        im=b.image(q)
+    with session(data_only=True) as b:
+        try:im=b.image(q)
+        except KeyError:raise HTTPException(404,'题号不存在')
         if not im.get('data'): raise HTTPException(404,'题图缺失')
         return Response(im['data'],media_type='image/png')
 
 def rows(fn,*args,**kw):
+    if fn.__name__ in ('catalog','search','paper','lecture'):
+        yield from fn.__self__.collect(fn,*args,**kw)
+        return
     n=0
     while n is not None:
         p=fn(*args,limit=100,offset=n,**kw)
@@ -128,9 +136,9 @@ def matches(b,allrows,key,val):
 
 @app.post('/find')
 def find(d:dict):
-    with session() as b:
+    with session(data_only=True) as b:
+        if d.get('count'):return b.question_count()
         data={r['qid']:r for r in rows(b.search)}
-        if d.get('count'): return len(data)
         keep=set(data)
         if d.get('base'): keep.intersection_update(expand(d['base']))
         for k,v,inc in d['filters']:
@@ -149,11 +157,11 @@ def build(key,d):
         def report(msg):
             if msg.startswith("资料预检 · "):
                 notices.extend(json.loads(msg.split(" · ",1)[1]))
-                msg="已检查所选资料" 
+                msg="已检查所选资料"
             if (WORK/'closing').exists():raise InterruptedError('关闭题库')
             jobs[key]={'status':'running','progress':msg,'preflight':notices,'start':start,'tick':time.monotonic()}
         r=generate(d,WORK/key,progress=report,on_demand=True)
-        jobs[key]={k:r[k] for k in ('status','pages','question_count','seconds','on_demand','dpi')}|{'warnings':sum(i['code'] not in ('LAYOUT','FIT','RECOVERED') for i in r['issues']),'layout_count':sum(i['code'] in ('LAYOUT','FIT','RECOVERED') for i in r['issues']),'edge_pages':sum(i['code']=='EDGE' for i in r['issues'])}
+        jobs[key]={k:r[k] for k in ('status','pages','question_count','seconds','on_demand','dpi','pixel_only')}|{'warnings':sum(i['code'] not in ('LAYOUT','FIT','RECOVERED') for i in r['issues']),'layout_count':sum(i['code'] in ('LAYOUT','FIT','RECOVERED') for i in r['issues']),'edge_pages':sum(i['code']=='EDGE' for i in r['issues'])}
     except Exception as e:
         jobs[key]={'status':'failed','message':str(e)[:700]}
 
@@ -173,7 +181,7 @@ def submit(d:dict):
     if sid is not None:
         if not isinstance(sid,str) or not d.get('mistake_dates'):
             raise ValueError('错题导出需要有效学号和失分日期')
-        with session(students=True) as b:
+        with session(students=True,data_only=True) as b:
             found=b.find_students(sid,limit=1)['items']
             if not found or found[0]['sid']!=sid or not found[0]['names']:
                 raise ValueError('未找到该学号对应的姓名')
@@ -203,7 +211,7 @@ def task_list():
         items=[]
         for key,info in reversed(tasks.items()):
             r=jobs[key]
-            row=info|{k:r[k] for k in ('status','progress','pages','seconds','warnings','layout_count','edge_pages','question_count','message') if k in r}
+            row=info|{k:r[k] for k in ('status','progress','pages','seconds','pixel_only','warnings','layout_count','edge_pages','question_count','message') if k in r}
             if r['status']=='running':row['elapsed']=int(time.monotonic()-r['start'])
             items.append(row)
         return dict(session=SESSION_ID,items=items)
@@ -225,19 +233,20 @@ def job(key:str,item:str):
     if item=='status' and r['status']=='failed':return dict(r,can_retry=(WORK/(key+'.request')).is_file())
     if item=='status' and r['status']=='running':
         return dict(status='running',progress=r.get('progress'),preflight=r.get('preflight',[]),elapsed=int(time.monotonic()-r['start']),quiet=int(time.monotonic()-r['tick']))
-    if item=='status': return {k:v for k,v in r.items() if k in ('status','progress','message','seconds','pages','issues','question_count')}
+    if item=='status': return {k:v for k,v in r.items() if k in ('status','progress','message','seconds','pages','issues','question_count','pixel_only')}
     if r['status'] in ('ok','partial'):
         if item in ('main.pdf','tex.zip'):
+            if item=='tex.zip' and (r.get('pixel_only') or not (path/item).is_file()):raise HTTPException(404)
             file=WORK/(key+'.name')
             stem=file.read_text('utf8') if file.exists() else '题库'
-            return FileResponse(path/item,filename=stem+('.pdf' if item=='main.pdf' else '_TeX.zip'))
+            return FileResponse(path/item,filename=stem+('_像素版.pdf' if r.get('pixel_only') else '.pdf' if item=='main.pdf' else '_TeX.zip'))
         if re.fullmatch('[0-9]+',item) and 1<=int(item)<=r['pages']:
             return FileResponse(preview_page(path,int(item),r))
     raise HTTPException(404)
 
 @app.post('/students')
 def students(d:dict):
-    with session(students=True) as b:
+    with session(students=True,data_only=True) as b:
         return b.find_students(str(d.get('text','')),offset=int(d.get('offset',0)))
 
 @app.post('/mistakes')
@@ -245,7 +254,7 @@ def mistakes(d:dict):
     sid=str(d.get('sid','')).strip()
     offset=int(d.get('offset',0))
     if not sid or len(sid)>32 or offset<0:raise ValueError('请填写有效学号')
-    with session(students=True) as b:
+    with session(students=True,data_only=True) as b:
         if not b.student(sid):raise ValueError('未找到该学号的订正记录')
         if d.get('dated'):
             return [[r['qid'],r['last_wrong_date']] for r in rows(b.wrong,sid)]
@@ -258,15 +267,18 @@ def monitor():
 
 @app.get('/api/class-rates/{q}')
 def per_class(q:str):
-    with session() as b:return dict(b.class_rates(q),inferred=b.inferred_rates(q))
+    with session(data_only=True) as b:return dict(b.class_rates(q),inferred=b.inferred_rates(q))
 
 @app.get('/settings/app')
 def settings_app():return FileResponse(ROOT/'static/settings.html')
 
+import library
+library.install(app,expand,draft)
+
 @app.get('/')
 @app.get('/{page}')
 def pages(page:str='index'):
-    if page not in ('index','single','group','filter','lecture','result','wrong','settings','monitor','tasks'): raise HTTPException(404)
+    if page not in ('index','wiki','single','group','filter','lecture','result','wrong','settings','monitor','tasks'): raise HTTPException(404)
     return FileResponse(ROOT/'static'/(page+'.html'))
 
 if __name__=='__main__':
@@ -283,4 +295,7 @@ if __name__=='__main__':
     with exclusive():
         update()
         if '--open' in sys.argv: threading.Timer(1.5,lambda:webbrowser.open(URL)).start()
-        service.run()
+        from 讲义排版引擎 import engine as eng
+        eng.compiler.start(WORK,eng.prepare_template)
+        try:service.run()
+        finally:eng.compiler.stop()

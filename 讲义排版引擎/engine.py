@@ -16,6 +16,8 @@ import time
 import zipfile
 
 import fitz
+from . import compiler
+from .edgecheck import check_edges
 from PIL import Image
 from 统一数据访问层.bank import source_display
 from 统一数据访问层 import KINDS, session
@@ -212,12 +214,13 @@ def watermark(mark):
         raise ValueError("watermark 必须是对象")
     defaults = dict(enabled=False, text="烤鸡市mj中学", size=16,
                     color="#000000", opacity=.08, angle=30, position="center", repeat=True)
-    if mark.keys() - defaults.keys():
+    if mark.keys() - defaults.keys() - {"columns"}:
         raise ValueError("未知水印选项")
     data = defaults | mark
     boolean(data["enabled"], "enabled")
     boolean(data["repeat"], "repeat")
     string(data["text"], 60, "水印文字")
+    data.pop("columns",None)  # Tolerate older saved settings; layout is automatic.
     number(data["size"], 6, 100, "水印字号")
     number(data["opacity"], 0, 1, "水印透明度")
     number(data["angle"], -180, 180, "水印角度")
@@ -245,10 +248,11 @@ class Request:
     @classmethod
     def parse(cls, data):
         keys = {"qid", "qids", "lecture", "lecture_name", "lecture_category", "sections", "edition", "fields",
-                "font_size", "question_space_cm", "page_per_question", "png", "dpi", "watermark",
+                "font_size", "question_space_cm", "page_per_question", "png", "dpi", "watermark", "pixel_only",
                 "grades", "usage_filter", "title", "mistake_dates", "infer_grade"}
         if not isinstance(data, dict) or data.keys() - keys:
             raise ValueError("请求有未知字段")
+        boolean(data.get("pixel_only",False),"像素级写死")
         boolean(data.get("infer_grade",False),"推定年级")
         dates=data.get("mistake_dates",{})
         if not isinstance(dates,dict) or any(not re.fullmatch(r"\d{6}",q) or not isinstance(v,str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",v) for q,v in dates.items()):
@@ -308,34 +312,8 @@ class Request:
 
 
 def wm_tex(mark):
-    if not mark["enabled"] or not mark["text"] or not mark["opacity"]:
-        return ""
-    shift = {"center": 0, "top": 154, "bottom": -154}[mark["position"]]
-    # Coordinates relative to the top left of the physical page (shipout hook).
-    repeated=mark["repeat"]
-    if repeated:
-        import random
-        rng=random.Random(mark["text"]+str(mark["angle"]))
-        positions=[(x+rng.uniform(-29,29),-70-140*i+shift*.22+rng.uniform(-10,10),
-                    mark["angle"]+rng.uniform(-9,9)) for i in range(6) for x in (144,451)]
-    else:
-        positions=[(297.64,-420.945+shift,mark["angle"])]
-    definitions=[]
-    nodes=[]
-    for i,(x,y,angle) in enumerate(positions):
-        box=r"\KJstamp"+chr(65+i)
-        stamp=(r"\sbox{\KJstamp}{\tikz{\node[inner sep=0pt,rotate=%g,text=KJwatermark,text opacity=%g]"
-               r"{\fontsize{%gbp}{%gbp}\selectfont %s};}}" %
-               (angle,mark["opacity"],mark["size"],mark["size"]+2,esc(mark["text"])))
-        if repeated:
-            stamp+=(r"\ifdim\wd\KJstamp>238bp\sbox{\KJstamp}{\resizebox{238bp}{!}{\usebox{\KJstamp}}}\fi"
-                    r"\ifdim\ht\KJstamp>116bp\sbox{\KJstamp}{\resizebox{!}{116bp}{\usebox{\KJstamp}}}\fi")
-        definitions.append(r"\newsavebox{"+box+r"}\AtBeginDocument{"+stamp.replace(r"\KJstamp",box)+"}")
-        nodes.append(r"\put(%gbp,%gbp){\makebox(0,0){\usebox{%s}}}"%(x,y,box))
-    return (r"\definecolor{KJwatermark}{HTML}{"+mark["color"][1:]+"}\n"+
-            "\n".join(definitions)+"\n"+
-            r"\AddToHook{shipout/foreground}{\ifdefined\KJdraft\else "+
-            "%\n".join(nodes)+r"\fi}")
+    from .watermarks import render
+    return render(mark,esc)
 
 
 def include(name, opts):
@@ -405,44 +383,9 @@ class Job:
             return [], 0
         out = []
         index = 0
-        if no == ref.NO:
-            requested = (["lesson"] if "lesson_goals" in fields else []) + (
-                ["basics1", "basics2"] if "basics" in fields else [])
-            if requested:
-                united = len(requested)==3
-                if united:
-                    requested=["intro","basics2"]
-                preface = ref.preface_assets(self.root, requested)
-                if united:
-                    name,height=preface["intro"]
-                    out += [graphic(name, f"width={ref.BODY}bp,height={height}bp"),r"\newpage"]
-                    name,height=preface["basics2"]
-                    out += [graphic(name, f"width={ref.BODY}bp,height={height}bp")]
-                    index += 2
-                if "lesson" in preface:
-                    name, height = preface["lesson"]
-                    out += [graphic(name, f"width={ref.BODY}bp,height={height}bp")]
-                    index += 1
-                if "basics1" in preface:
-                    if out:
-                        out += [r"\vskip14bp"]
-                    name, height = preface["basics1"]
-                    out += [graphic(name, f"width={ref.BODY}bp,height={height}bp"), r"\newpage"]
-                    name, height = preface["basics2"]
-                    out += [graphic(name, f"width={ref.BODY}bp,height={height}bp")]
-                    index += 1
-            if "unit_goals" in fields:
-                record = next((x for x in self.pages(db.catalog, "goals", kind="D", unit="08")
-                               if x["code"] == ref.UNIT), None)
-                if record and record["content"]:
-                    index += 1
-                    out += [section(index, "单元目标"), self.goal_field("单元目标", ref.UNIT+" "+record["content"])]
-                else:
-                    self.issue("UNIT_GOAL", "当前教学目标目录没有该单元目标正文")
-        else:
-            for option, label in (("lesson_goals","课时目标"),("basics","双基梳理"),("unit_goals","单元目标")):
-                if option in fields:
-                    self.issue("LECTURE_INTRO", f"正式接口未提供讲义级{label}，需要已确认的原件范围")
+        for option, label in (("lesson_goals","课时目标"),("basics","双基梳理"),("unit_goals","单元目标")):
+            if option in fields:
+                self.issue("LECTURE_INTRO", f"正式接口未提供讲义级{label}，需要已确认的原件范围")
         return out,index
 
     def field(self, label, text, color="black"):
@@ -483,6 +426,10 @@ class Job:
         target=self.root/name
         if not target.exists():
             target.write_bytes(data)
+        # The access layer still resolves and verifies the asset on every request.
+        key=(hashlib.sha256(data).digest(),self.req.font)
+        if key in _pdf_shapes:
+            return "\n".join(graphic(name,opts) for opts in _pdf_shapes[key])
         result=[]
         available=ref.BODY-ref.INDENT
         with fitz.open(stream=data,filetype="pdf") as doc:
@@ -495,9 +442,11 @@ class Job:
                 x1=max(min(ref.RIGHT,page.rect.width),min(page.rect.width,ink[2]+3))
                 width=x1-x0
                 scale=min(self.req.font/10,available/width,672/page.rect.height)
-                result.append(graphic(name,"page=%d,trim=%gbp 0bp %gbp 0bp,clip,width=%gbp" %
-                                      (page.number+1,x0,page.rect.width-x1,width*scale)))
-        return "\n".join(result)
+                result.append("page=%d,trim=%gbp 0bp %gbp 0bp,clip,width=%gbp" %
+                                      (page.number+1,x0,page.rect.width-x1,width*scale))
+        if len(_pdf_shapes)>=4096:_pdf_shapes.pop(next(iter(_pdf_shapes)))
+        _pdf_shapes[key]=tuple(result)
+        return "\n".join(graphic(name,opts) for opts in result)
 
     def output_material(self, q,k,item,inline=False):
         """渲染一条状态为 ok 的素材（TeX 或 PDF）。"""
@@ -625,19 +574,66 @@ class Job:
                 out.append(r"\begingroup\raggedright "+field("逐班正确率（班内题日，含跨班，排除冲突）",r"；\allowbreak ".join(lines) or "暂无样本")+r"\endgroup")
         return out
 
+    def bodies(self,db,entries):
+        kinds=[k for name,k in COLUMNS.items() if name in self.req.fields]
+        jobs=((q,k) for _,q in entries for k in kinds)
+        needs_metadata=bool(self.req.fields & {"goals","tags","usage","source","rate","lecture_links","class_rates"})
+        with closing(db.iter_exports(jobs)) as export:
+            for n,q in entries:
+                parts=[]
+                info=db.detail(q,materials=False) if needs_metadata else None
+                if needs_metadata and info is None:
+                    raise ValueError(f"正式库没有题号 {q}")
+                picture=db.image(q) if self.req.edition!="teacher_sols" else None
+                parts += [r"\begin{KJquestion}",self.stem(db,q,n,picture)]
+                if info:
+                    # The original places remarks before goals and labels.
+                    meta=self.metadata(q,info)
+                else:
+                    meta=[]
+                items = {}
+                for k in kinds:
+                    item = next(export)
+                    if (item["qid"], item["kind"]) != (q, k):
+                        raise ExportError("补充素材顺序与请求不符")
+                    items[k] = item
+                # 顺序：备注 → 目标/标签 → 答案 → 解答或提示
+                if "备注" in kinds:
+                    parts.append(self.render_one(q, "备注", items["备注"]))
+                if meta:
+                    parts.extend(meta)
+                    meta = []
+                if "答案" in kinds:
+                    parts.append(self.render_one(q, "答案", items["答案"]))
+                if "解答" in kinds or "提示" in kinds:
+                    sol = items.get("解答", {"status": "missing", "source": None})
+                    hint = items.get("提示", {"status": "missing", "source": None})
+                    parts.extend(self.render_solhint(q, sol, hint))
+                parts.extend(meta)
+                if info:
+                    parts.extend(self.footer(info,db))
+                if self.req.space:
+                    parts.append(r"\par\vskip %gcm\relax" % self.req.space)
+                parts.append(r"\end{KJquestion}")
+                yield parts
+
     def write(self,db,progress=lambda x:None):
         self.versions=stems.records()
         no,title,sections=self.sections(db)
         preface,count=self.preface(db,no)
         qids=[q for _,qs in sections for q in qs]
-        kinds=[k for name,k in COLUMNS.items() if name in self.req.fields]
-        jobs=((q,k) for q in qids for k in kinds)
-        needs_metadata=bool(self.req.fields & {"goals","tags","usage","source","rate","lecture_links","class_rates"})
         parts=[r"\input{handout.tex}",wm_tex(self.req.mark),r"\KJhead{"+esc(title)+"}",
                r"\begin{document}",r"\KJbody{%g}{%g}" % (self.req.font,self.req.font*2.2),
                r"\KJtitle{"+esc(title)+"}",*preface]
         step=0
-        with closing(db.iter_exports(jobs)) as export:
+        entries=[(n,q) for _,qs in sections for n,q in enumerate(qs,1)]
+        workers=min(8,(os.cpu_count() or 2)//2,len(entries)//90)
+        if workers>1:
+            from .prepare import prepare
+            stream=prepare(self,db,entries,progress,workers)
+        else:
+            stream=self.bodies(db,entries)
+        with closing(stream):
             for block,questions in sections:
                 for n,q in enumerate(questions,1):
                     if self.req.separate and step:
@@ -653,41 +649,9 @@ class Job:
                             parts.append(section(count,block))
                     step+=1
                     parts.append(r"\typeout{KJQ="+q+"}")
-                    progress(f"整理题目 {step}/{len(qids)}")
-                    info=db.detail(q,materials=False) if needs_metadata else None
-                    if needs_metadata and info is None:
-                        raise ValueError(f"正式库没有题号 {q}")
-                    picture=db.image(q) if self.req.edition!="teacher_sols" else None
-                    parts += [r"\begin{KJquestion}",self.stem(db,q,n,picture)]
-                    if info:
-                        # The original places remarks before goals and labels.
-                        meta=self.metadata(q,info)
-                    else:
-                        meta=[]
-                    items = {}
-                    for k in kinds:
-                        item = next(export)
-                        if (item["qid"], item["kind"]) != (q, k):
-                            raise ExportError("补充素材顺序与请求不符")
-                        items[k] = item
-                    # 顺序：备注 → 目标/标签 → 答案 → 解答或提示
-                    if "备注" in kinds:
-                        parts.append(self.render_one(q, "备注", items["备注"]))
-                    if meta:
-                        parts.extend(meta)
-                        meta = []
-                    if "答案" in kinds:
-                        parts.append(self.render_one(q, "答案", items["答案"]))
-                    if "解答" in kinds or "提示" in kinds:
-                        sol = items.get("解答", {"status": "missing", "source": None})
-                        hint = items.get("提示", {"status": "missing", "source": None})
-                        parts.extend(self.render_solhint(q, sol, hint))
-                    parts.extend(meta)
-                    if info:
-                        parts.extend(self.footer(info,db))
-                    if self.req.space:
-                        parts.append(r"\par\vskip %gcm\relax" % self.req.space)
-                    parts.append(r"\end{KJquestion}")
+                    if workers<=1:progress(f"整理题目 {step}/{len(qids)}")
+                    parts.extend(next(stream))
+            if next(stream,None) is not None:raise ExportError("排版题量异常")
         parts.append(r"\typeout{KJEND}\end{document}")
         (self.root/"main.tex").write_text("\n".join(parts)+"\n",encoding="utf8")
         return len(qids)
@@ -697,12 +661,18 @@ def section(n,label):
     return r"\KJsection{%s}{%s}" % (NUMERALS[n-1] if n<=10 else str(n),esc(label))
 
 
-def fast_pdf(directory,progress):
+def fast_pdf(directory,progress,*,pixel=False):
     """Convert disjoint ranges of a single XDV. Typeset only the folios separately."""
     aux=(directory/'main.aux').read_text('utf8',errors='replace')
     pages=int(re.search(r'\\KJtotal\s*\{(\d+)\}',aux)[1])
     driver=Path(shutil.which('xelatex')).with_name('xdvipdfmx.exe')
-    workers=min(8,max(1,(os.cpu_count() or 2)//2),max(1,(pages+49)//50))
+    workers=min(16,max(1,2*(os.cpu_count() or 2)//3),max(1,(pages+23)//24))
+    raster=False
+    if pixel and pages>=100 and workers>1:
+        from .sharepdf import worker_count,flatten
+        limit=worker_count(pages)
+        if limit>=workers:
+            workers,raster=limit,True
     size=(pages+workers-1)//workers
     # xdvipdfmx -s does not replay color pushes on preceding pages.
     # Walk XDV back-pointers and split only outside colored spans.
@@ -731,9 +701,13 @@ def fast_pdf(directory,progress):
             if op==b'color pop':colors.pop()
             else:colors.append(op)
     ends=dict(zip(starts,starts[1:]+[pages+1]))
-    folios=r"""\input{handout.tex}
+    folios=r"""\documentclass[10pt]{article}
+\usepackage[paperwidth=595.28bp,paperheight=841.89bp]{geometry}
+\pagestyle{empty}
+\font\KJdigits="Latin Modern Roman:script=latn;mapping=tex-text;" at 10bp
+\def\KJfolio{\put(537.675bp,-43.5bp){\makebox[0pt][r]{-- \thepage\ of \KJtotal\ --}}}
 \def\KJtotal{%d}
-\AddToHook{shipout/foreground}{\color{black}\KJbody{10}{12}\KJfolio\special{pdf:code EMC}}
+\AddToHook{shipout/foreground}{\KJdigits\KJfolio}
 \begin{document}
 \newcount\KJcount
 \loop\null\newpage\advance\KJcount by 1\relax\ifnum\KJcount<%d\relax\repeat
@@ -743,17 +717,42 @@ def fast_pdf(directory,progress):
         result=subprocess.run(argv,cwd=directory,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=900)
         if result.returncode:
             raise ExportError(result.stdout[-600:].decode('utf8','replace'))
+    parallel_check=len(starts)>1 and pages>=100
+    raster=raster and parallel_check
     def convert(a):
         end=ends[a]-1
         run([driver,'-z','2','-s',(f'1-{warmup},' if a>1 else '')+f'{a}-{end}','-o',f'p{a}.pdf','main.xdv'])
+        if parallel_check:
+            import sys
+            numbers.result()
+            run([sys.executable,'-E','-s','-B','-X','utf8',str(HERE/'edgecheck.py'),str(a),
+                 str(warmup if a>1 else 0),str(end)]+(["raster"] if raster else []))
     from concurrent.futures import as_completed
-    progress(f'并行生成 PDF · {pages} 页 · {len(starts)} 组')
+    stage="并行生成与核验 300 DPI 像素版" if raster else "并行生成 PDF"
+    progress(f'{stage} · {pages} 页 · {len(starts)} 组')
     with ThreadPoolExecutor(max_workers=workers+1) as pool:
         numbers=pool.submit(run,[shutil.which('xelatex'),'--disable-installer','--disable-write18','-interaction=nonstopmode','-halt-on-error','folios.tex'])
         for n,f in enumerate(as_completed([pool.submit(convert,a) for a in starts]),1):
             f.result()
-            progress(f'生成 PDF · 已完成 {n}/{len(starts)} 组')
+            progress(stage+f' · 已完成 {n}/{len(starts)} 组')
         numbers.result()
+    if raster:
+        # Workers already stamped each page with the final folio. Write the
+        # validated image streams directly instead of merging a second PDF.
+        with _render_lock,fitz.open(directory/'folios.pdf') as nums:
+            if len(nums)!=pages:raise ExportError('页码数量异常')
+        frames=[(a-1,ends[a]-1,directory/f'f{a}.bin') for a in starts]
+        flatten(None,directory/'main.pdf',_render_lock,progress,frames=frames)
+    else:
+        merge_segments(directory,progress,pages,starts,ends,warmup)
+    if parallel_check:
+        issues=[item for a in starts for item in json.loads((directory/f'p{a}.json').read_text('utf8'))]
+        (directory/'checked.json').write_text(json.dumps(issues),'utf8')
+    if raster:(directory/'raster.ok').touch()
+
+
+def merge_segments(directory,progress,pages,starts,ends,warmup):
+    from .edgecheck import check_resources
     progress('按原页序合并 PDF')
     with _render_lock,fitz.open() as merged,fitz.open(directory/'folios.pdf') as nums:
         if len(nums)!=pages:raise ExportError('页码数量异常')
@@ -763,16 +762,29 @@ def fast_pdf(directory,progress):
                 merged.insert_pdf(part,from_page=(warmup if a>1 else 0),links=False,annots=False)
         # Replaying the neutral prefix restores document-level PGF resources on every shard.
         for page in merged:
-            stream=page.read_contents()
-            if page.number+1 in starts and page.number and b" rg" in stream.partition(b"/KJBody BMC")[0]:
-                raise ExportError("分段起始颜色异常")
-            for name in set(re.findall(rb"/(pgf@(?:ca|CA)[0-9.]+)\s+gs",stream)):
-                if merged.xref_get_key(page.xref,"Resources/ExtGState/"+name.decode())[0]=="null":
-                    raise ExportError(f"第 {page.number+1} 页透明度资源未继承")
+            check_resources(page,page.number+1 in starts and page.number)
         merged.save(directory/'main.pdf')
 
 
-def compile_tex(directory,progress=lambda x:None,*,fast=False):
+def cache_repeated_labels(source):
+    """Reuse glyphs only within the fixed-size body of this XeTeX run.
+    Unbox horizontally so paragraph wrapping and page breaks stay native.
+    Empty headings, formulas, author TeX and the editable export are untouched.
+    """
+    import collections
+    fields=re.compile(r'^\\KJfield\{(?:来源|备注|对应讲义|正确率[^}]+|标签|解答或提示|K[0-9A-Z]+|使用记录)\}'
+                      r'\{KJ\w+\}\{[^$#\\{}%\n]+\}$',re.M)
+    freq=collections.Counter(m[0] for m in fields.finditer(source))
+    keys={k:str(i) for i,(k,f) in enumerate(freq.most_common(250)) if f>=3}
+    if not keys:return source
+    macro=(r"\def\KJfill#1#2#3#4{\par\noindent\ifcsname KJlabel#1\endcsname\else"
+           r"\expandafter\newbox\csname KJlabel#1\endcsname"
+           r"\global\setbox\csname KJlabel#1\endcsname=\hbox{#2\kern1bp:\kern4bp{\color{#3}#4}}"
+           r"\fi\unhcopy\csname KJlabel#1\endcsname\par}")
+    return fields.sub(lambda m:r"\KJfill{"+keys[m[0]]+"}"+m[0][8:] if m[0] in keys else m[0],
+                      source.replace(r'\begin{document}',macro+r'\begin{document}',1))
+
+def compile_tex(directory,progress=lambda x:None,*,fast=False,worker=None,inline=False,pixel=False):
     engine=shutil.which("xelatex")
     if not engine:
         raise ExportError("本机找不到 XeLaTeX")
@@ -780,21 +792,30 @@ def compile_tex(directory,progress=lambda x:None,*,fast=False):
          "-halt-on-error","-jobname=main","-file-line-error","main.tex"]
     source=(directory/"main.tex").read_text("utf8")
     markers=re.findall(r"\\typeout\{KJQ=(\d{6})\}",source)
-    fast=False
+    fast=(fast or inline) and os.name=="nt" and "miktex" in str(engine).lower() and source.startswith(r"\input{handout.tex}")
+    if fast:
+        # Same line mapping and same graphicx math as the standalone source.
+        command=r"\def\KJfast{1}" if not inline else ""
+        if not worker:command+=r"\def\KJdirect{1}\input{handout.tex}"
+        if not inline and len(markers)>=24:source=cache_repeated_labels(source)
+        (directory/"internal.tex").write_text(command+"\n"+source.split("\n",1)[1],"utf8")
     for i in range(1 if fast else 2):
         phase=f"XeLaTeX 第 {i+1}/2 遍 · "+("计算分页" if not i else "生成终稿")
         if fast:phase="XeLaTeX 单遍排版"
         progress(phase+" · 加载模板")
         args=cmd if i else cmd[:-1]+["-no-pdf",r"\def\KJdraft{1}\input{main.tex}"]
-        if fast:args=cmd[:-1]+["-no-pdf",r"\def\KJfast{1}\input{main.tex}"]
+        if fast:args=cmd[:-1]+["-no-pdf","internal.tex"]
         loglines=[]
         start=time.monotonic()
-        with subprocess.Popen(args,cwd=directory,stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as result:
+        if fast and worker:
+            worker.stdin.write(b"\\input{internal.tex}\n")
+            worker.stdin.close()
+        with (worker if fast and worker else subprocess.Popen(args,cwd=directory,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)) as result:
             timeout=threading.Timer(900,result.kill)
             timeout.start()
             try:
                 done=0
-                for raw in result.stdout:
+                for raw in (iter(result.log_queue.get,None) if hasattr(result,"log_queue") else result.stdout):
                     line=raw.decode("utf8","replace")
                     loglines.append(line)
                     m=re.match(r"KJQ=(\d{6})",line)
@@ -821,11 +842,17 @@ def compile_tex(directory,progress=lambda x:None,*,fast=False):
                 if line.startswith("Missing character"):loglines.append(context+line)
             raise ExportError("字体存在缺字\n"+"\n".join(loglines[:8]))
     if fast:
-        try:fast_pdf(directory,progress)
+        try:
+            if inline:
+                driver=Path(engine).with_name("xdvipdfmx.exe")
+                subprocess.run([driver,'-z','2','-o','main.pdf','main.xdv'],cwd=directory,
+                               stdout=subprocess.PIPE,stderr=subprocess.STDOUT,check=True,timeout=900)
+            else:fast_pdf(directory,progress,pixel=pixel)
         except InterruptedError:raise
         except Exception as exc:
             progress("并行转换不可用，切换常规编译 · "+str(exc)[:100])
             (directory/"folios.pdf").unlink(missing_ok=True)
+            (directory/"checked.json").unlink(missing_ok=True)
             return compile_tex(directory,progress)+[dict(code="RECOVERED",message="并行转换已切换到常规编译，原因为 "+str(exc)[:160])]
     issues=[]
     q=""
@@ -839,65 +866,6 @@ def compile_tex(directory,progress=lambda x:None,*,fast=False):
             f"超出版心 {float(m[2]):.1f} pt"+(f" · TeX 第 {pos} 行" if pos else "")))
     return issues
 
-def check_edges(doc, progress=lambda x:None):
-    """Measure a disposable copy without the header and watermark. Preserve native PDF objects."""
-    warnings=[]
-    tag=b"/KJBody BMC q"
-    def bounds(page):
-        box=fitz.Rect()
-        for kind,rect in page.get_bboxlog():
-            if kind in ("fill-text","fill-image","fill-path","stroke-path"):
-                box.include_rect(rect)
-        return box
-    with fitz.open(doc.name) as probe:
-        for page in probe:
-            n=page.number+1
-            if n%25==1 or n==len(doc):
-                progress(f"检查与适配纸张 · 第 {n}/{len(doc)} 页")
-            data=page.read_contents()
-            body,sep,_=data.partition(b"/KJForeground BMC")
-            if not sep or tag not in body or len(page.get_contents())!=1:
-                warnings.append(dict(code="EDGE",qid="",field="纸张边界",message=f"第 {n} 页无法分离水印，请检查"))
-                continue
-            xref=page.get_contents()[0]
-            probe.update_stream(xref,body+b" Q",compress=False)
-            box=bounds(page)
-            w,h=page.rect.width,page.rect.height
-            if box.is_empty or min(box.x0,box.y0,w-box.x1,h-box.y1)>=35:
-                continue
-            # Clipped tiles and PDF paths can have invisible extents beyond the sheet.
-            # Only rasterize suspect pages for measurement, never replace vector output.
-            if max(abs(v) for v in box)<2200:
-                expanded=fitz.Rect(min(0,box.x0)-4,min(0,h-box.y1)-4,max(w,box.x1)+4,max(h,h-box.y0)+4)
-                page.set_mediabox(expanded)
-                pix=page.get_pixmap(colorspace=fitz.csGRAY,alpha=False)
-                ink=Image.frombytes("L",(pix.width,pix.height),pix.samples).point(lambda v:255-v).getbbox()
-                page.set_mediabox(fitz.Rect(0,0,w,h))
-                if not ink:
-                    continue
-                visible=fitz.Rect(ink)+(expanded.x0,h-expanded.y1,expanded.x0,h-expanded.y1)
-                if min(visible.x0,visible.y0,w-visible.x1,h-visible.y1)>=35:
-                    continue
-            # A4 XeTeX origin is one inch in from top left. Leave the running head fixed.
-            scale=min(1,(w-76)/box.width,(h-102)/box.height)
-            x=max(38,min(box.x0,w-38-box.width*scale))
-            y=max(64,min(box.y0,h-38-box.height*scale))
-            tx=x-72-scale*(box.x0-72)
-            ty=72-y+scale*(box.y0-72)
-            matrix=f"{scale:.8f} 0 0 {scale:.8f} {tx:.5f} {ty:.5f} cm"
-            new=tag+b" "+matrix.encode()+b" "
-            probe.update_stream(xref,body.replace(tag,new,1)+b" Q",compress=False)
-            if not page.rect.contains(bounds(page)):
-                warnings.append(dict(code="EDGE",qid="",field="纸张边界",message=f"第 {n} 页适配后仍有越界，请核对"))
-                continue
-            doc.update_stream(xref,data.replace(tag,new,1))
-            warnings.append(dict(code="FIT",qid="",field="自动适配",page=n,matrix=matrix,
-                                 message=f"第 {n} 页正文已调整到纸内，比例 {scale:.1%}，水印与页眉不变"))
-    if any(i["code"]=="FIT" for i in warnings):
-        doc.saveIncr()
-    return warnings
-
-
 def status(output_dir):
     """Read the completed task manifest. The caller owns queue and running states."""
     folder=Path(output_dir)
@@ -908,6 +876,7 @@ def status(output_dir):
     return {"status":"pending"}
 
 
+_pdf_shapes={}
 _recent={}
 _render_lock=threading.Lock()
 
@@ -934,24 +903,9 @@ def generate(request, output_dir,progress=lambda x:None,*,on_demand=False):
         raise ValueError("目标目录已存在")
     out.parent.mkdir(parents=True,exist_ok=True)
     started=time.perf_counter()
-    with tempfile.TemporaryDirectory(prefix="typeset-",dir=out.parent) as temp:
-        tmp=Path(temp)
-        bundle=tmp/"bundle"
-        bundle.mkdir()
-        (bundle/"assets").mkdir()
+    with compiler.workspace(out.parent,prepare_template) as (tmp,bundle,worker):
         published=tmp/"result"
         published.mkdir()
-        shutil.copyfile(HERE/"handout.tex",bundle/"handout.tex")
-        winfonts=Path(os.environ.get('SystemRoot','C:/Windows'))/'Fonts'
-        if os.getenv('KJ_FALLBACK')=='1' or not all((winfonts/n).exists() for n in ('STZHONGS.TTF','simhei.ttf')):
-            fonts=HERE.parent/'fonts'
-            for n in ('NotoSerifSC-VF.ttf','NotoSansSC-VF.ttf','OFL.txt'):
-                shutil.copyfile(fonts/n,bundle/'assets'/n)
-            template=bundle/'handout.tex'
-            template.write_text(template.read_text('utf8').replace(
-                r'\setCJKmainfont[BoldFont=SimHei]{STZhongsong}',
-                r'\setCJKmainfont[Path=assets/,BoldFont=NotoSansSC-VF.ttf]{NotoSerifSC-VF.ttf}').replace(
-                r'\newCJKfontfamily\KJhei{SimHei}',r'\newCJKfontfamily\KJhei[Path=assets/]{NotoSansSC-VF.ttf}'),'utf8')
         job=Job(req,bundle)
         try:
             with _render_lock,session() as db:
@@ -961,22 +915,38 @@ def generate(request, output_dir,progress=lambda x:None,*,on_demand=False):
                 raise ExportError("没有题目可导出")
             if job.issues:
                 progress("资料预检 · "+json.dumps(job.issues,ensure_ascii=False))
-            pdf=published/"main.pdf"
+            pixel_only=req.choice.get("pixel_only",False)
+            pdf=tmp/"original.pdf" if pixel_only else published/"main.pdf"
             digest=hashlib.sha256()
-            for f in sorted(bundle.rglob("*")):
+            for f in sorted([bundle/"main.tex",bundle/"handout.tex",*(bundle/"assets").iterdir()]):
                 if f.is_file():
                     digest.update(f.relative_to(bundle).as_posix().encode()+b"\0"+hashlib.sha256(f.read_bytes()).digest())
-            key=digest.digest()
-            cached=_recent.get(key)
-            hit=False
-            if cached and cached[0].is_file():
-                data=cached[0].read_bytes()
-                if hashlib.sha256(data).digest()==cached[1]:
-                    progress("复用相同源码及素材的 PDF")
-                    pdf.write_bytes(data)
-                    job.issues.extend(cached[2])
-                    hit=True
+            key=(digest.digest(),pixel_only)
+            hit=flat_hit=False
+            # A normal PDF may be flattened. An image-only PDF must never be
+            # returned in place of the editable version or rasterized again.
+            for candidate in ([key,(key[0],False)] if pixel_only else [key]):
+                cached=_recent.get(candidate)
+                if not cached:continue
+                dest=published/"main.pdf" if candidate[1] else pdf
+                try:
+                    with cached[0].open("rb") as original:
+                        with dest.open("wb") as copy:
+                            h=hashlib.sha256()
+                            while chunk:=original.read(1024*1024):
+                                h.update(chunk)
+                                copy.write(chunk)
+                except FileNotFoundError:
+                    continue
+                if h.digest()!=cached[1]:
+                    dest.unlink()
+                    continue
+                progress("复用已核验的相同像素版" if candidate[1] else "复用相同源码及素材的 PDF")
+                job.issues.extend(cached[2])
+                hit,flat_hit,pdf=True,candidate[1],dest
+                break
             def package():
+                if pixel_only:return
                 with zipfile.ZipFile(published/"tex.zip","w",compression=zipfile.ZIP_DEFLATED,compresslevel=3) as zip_file:
                     for file in [bundle/"main.tex",bundle/"handout.tex",*sorted((bundle/"assets").iterdir())]:
                         zip_file.write(file,file.relative_to(bundle),compress_type=zipfile.ZIP_STORED if file.suffix in (".png",".pdf") else zipfile.ZIP_DEFLATED)
@@ -984,11 +954,16 @@ def generate(request, output_dir,progress=lambda x:None,*,on_demand=False):
             with ThreadPoolExecutor(max_workers=1) as zipper:
                 packed=zipper.submit(package)
                 if not hit:
-                    job.issues.extend(compile_tex(bundle,progress,fast=True))
+                    job.issues.extend(compile_tex(bundle,progress,fast=True,worker=worker,pixel=pixel_only))
+                    if pixel_only and (bundle/"raster.ok").exists():
+                        flat_hit=True
+                        pdf=published/"main.pdf"
                     (bundle/"main.pdf").replace(pdf)
                 with _render_lock,fitz.open(pdf) as doc:
                     pages=len(doc)
-                    if not hit:
+                    if not hit and (bundle/'checked.json').exists():
+                        job.issues.extend(json.loads((bundle/'checked.json').read_text('utf8')))
+                    elif not hit:
                         job.issues.extend(check_edges(doc,progress))
                         if (bundle/"folios.pdf").exists():
                             progress("写入总页码")
@@ -998,9 +973,14 @@ def generate(request, output_dir,progress=lambda x:None,*,on_demand=False):
                             doc.saveIncr()
                     if pages==0:
                         raise ExportError("生成文档为空")
-                    if req.png:
-                        preview=published/"preview"
-                        preview.mkdir()
+                if pixel_only and not flat_hit:
+                    from .sharepdf import flatten
+                    flatten(pdf,published/"main.pdf",_render_lock,progress)
+                    pdf=published/"main.pdf"
+                if req.png:
+                    preview=published/"preview"
+                    preview.mkdir()
+                    with _render_lock,fitz.open(pdf) as doc:
                         for page in doc:
                             if on_demand and page.number:break
                             progress("渲染首页" if on_demand else f"渲染预览 {page.number+1}/{pages}")
@@ -1008,17 +988,20 @@ def generate(request, output_dir,progress=lambda x:None,*,on_demand=False):
                 if not packed.done():progress("打包 TeX 资源")
                 packed.result()
                 fixes=[i for i in job.issues if i["code"]=="FIT"]
-                if fixes:
+                if fixes and not pixel_only:
                     with (bundle/"handout.tex").open("a",encoding="utf8") as f:
                         for i in fixes:
                             f.write("\n"+r"\expandafter\def\csname KJfit"+str(i["page"])+r"\endcsname{"+i["matrix"]+"}\n")
                     package()
             result=dict(on_demand=bool(on_demand and req.png),dpi=req.dpi,reused=hit,status="partial" if any(i["code"] not in ("LAYOUT","FIT","RECOVERED") for i in job.issues) else "ok",pages=pages,
-                        seconds=round(time.perf_counter()-started,3),batch=batch,question_count=count,
+                        batch=batch,question_count=count,
                         files=dict(pdf="main.pdf",tex="tex.zip",preview="preview" if req.png else None),
                         issues=job.issues,materials=job.materials)
+            result["pixel_only"]=pixel_only
+            if pixel_only:result["files"]["tex"]=None
+            with pdf.open("rb") as stream:pdfhash=hashlib.file_digest(stream,"sha256").digest()
+            result["seconds"]=round(time.perf_counter()-started,3)
             (published/"result.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf8")
-            pdfhash=hashlib.sha256(pdf.read_bytes()).digest()
             published.rename(out)
             with _render_lock:
                 if len(_recent)>=32:_recent.pop(next(iter(_recent)))
@@ -1036,3 +1019,27 @@ def generate(request, output_dir,progress=lambda x:None,*,on_demand=False):
             published.rename(out)
             raise ExportError(message) from error
 
+
+
+def prepare_template(bundle):
+    """Install the shared handout template and optional portable fonts."""
+    shutil.copyfile(HERE/"handout.tex",bundle/"handout.tex")
+    # Only our pinned driver has the measured geometry and clip sequence used
+    # by the private fast path. Standalone TeX uses stock graphicx throughout.
+    tex=HERE.parent/"runtime/TeX"
+    driver=tex/"tex/latex/graphics-def/xetex.def"
+    exe=shutil.which("xelatex")
+    if (exe and Path(exe).resolve().is_relative_to(tex.resolve()) and driver.is_file()
+        and hashlib.sha256(driver.read_bytes()).hexdigest()=="13d509c28743a76de667c5b0f238256381661299a981ca3446f34947338fdb64"):
+        template=bundle/"handout.tex"
+        template.write_text(template.read_text("utf8").replace(r"\ifdefined\KJcachedPDF",r"\ifdefined\KJdirect"),"utf8")
+    winfonts=Path(os.environ.get('SystemRoot','C:/Windows'))/'Fonts'
+    if os.getenv('KJ_FALLBACK')=='1' or not all((winfonts/n).exists() for n in ('STZHONGS.TTF','simhei.ttf')):
+        fonts=HERE.parent/'fonts'
+        for n in ('NotoSerifSC-VF.ttf','NotoSansSC-VF.ttf','OFL.txt'):
+            shutil.copyfile(fonts/n,bundle/'assets'/n)
+        template=bundle/'handout.tex'
+        template.write_text(template.read_text('utf8').replace(
+            r'\setCJKmainfont[BoldFont=SimHei]{STZhongsong}',
+            r'\setCJKmainfont[Path=assets/,BoldFont=NotoSansSC-VF.ttf]{NotoSerifSC-VF.ttf}').replace(
+            r'\newCJKfontfamily\KJhei{SimHei}',r'\newCJKfontfamily\KJhei[Path=assets/]{NotoSansSC-VF.ttf}'),'utf8')

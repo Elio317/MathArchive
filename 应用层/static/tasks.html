@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>烤鸡市mj中学</title>
+<title>烤鸡市mj中学 · 任务列表</title>
 <style>
 * { box-sizing: border-box; }
 body {
@@ -134,11 +134,14 @@ animation: spin 1s linear infinite;
 @keyframes spin { to { transform: rotate(360deg); } }
 .overlay-text { color: #24435f; font-size: 17px; }
 </style>
-</head>
-<body><main class="container"><section class="card">
-<h1>任务列表</h1><nav><a href="/">返回首页</a>　<a href="/group">继续组卷</a>　<a href="/single">单题查询</a></nav>
+<link rel="stylesheet" href="/static/navigation.css"></head>
+<body class="kj-old" style="--kj-width:980px"><script src="/static/navigation.js"></script><main class="container"><section class="card">
+<h1>任务列表</h1>
 <p>离开页面不会中断任务。关闭题库服务会清理本次结果，请提前下载需要的文件。</p>
-<div id="summary" role="status">正在读取…</div><div id="tasks"></div>
+<div id="summary" role="status">正在读取…</div><div id="taskTools" hidden>
+<input id="taskSearch" type="search" aria-label="按任务名称或首题搜索" placeholder="搜标题、首题或版本">
+<select id="taskState" aria-label="任务状态"><option value="">全部状态</option><option value="active">进行中及排队</option><option value="ready">可下载</option><option value="failed">失败</option></select>
+</div><p id="taskEmpty" hidden>没有符合条件的任务。</p><div id="tasks"></div>
 </section></main>
-<style>.card{text-align:left}article{padding:16px 0;border-top:1px solid #dce3ea;line-height:1.8;overflow-wrap:anywhere}article strong{color:#1769aa;float:right}a{color:#1769aa;text-decoration:none}a:hover{text-decoration:underline}article a{display:inline-block;margin-right:20px}#summary{margin:18px 0;color:#526579}article small{display:block;color:#526579}article.failed strong{color:#aa3131}article.ok strong{color:#207345}</style>
+<style>#taskTools:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#taskTools input,#taskTools select{background:white;border:1px solid #cbd7e4;border-radius:6px;color:inherit;padding:8px 12px;font:inherit;max-width:100%}#taskTools input{flex:1;min-width:10em}.card{text-align:left}article{padding:16px 0;border-top:1px solid #dce3ea;line-height:1.8;overflow-wrap:anywhere}article strong{color:#1769aa;float:right}a{color:#1769aa;text-decoration:none}a:hover{text-decoration:underline}article a{display:inline-block;margin-right:20px}#summary{margin:18px 0;color:#526579}article small{display:block;color:#526579}article.failed strong{color:#aa3131}article.ok strong{color:#207345}</style>
 <script src="/static/tasks.js"></script></body></html>

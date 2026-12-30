@@ -30,6 +30,7 @@ class Assets:
   if list(map(stamp,FILES))!=self.token:raise Updating('演示库变化，请重开')
  def health(self):return dict(run='demo',rule='demo',image_index=True,materials='本地示例')
  def _material(self,q,k,mode='summary',group=None):
+  if self._data_only:raise ValueError('资料查询需要完整会话')
   row=self._src[0].execute('select data from 现行补充内容 where 题号=? and 类别=?',(q,k)).fetchone()
   if row:return json.loads(row[0])
   ix=self._src[1]
@@ -63,4 +64,3 @@ class Assets:
      if data:
          result['data'] = b
      return result
-

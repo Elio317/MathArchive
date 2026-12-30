@@ -40,7 +40,7 @@ async function load(n){
  const l=el('label'),c=el('input')
  c.type='checkbox';c.value=row.qid;c.checked=chosen.has(row.qid)
  c.onchange=()=>{if(c.checked)chosen.add(row.qid);else chosen.delete(row.qid);count()}
- l.append(c,' '+row.qid+' · 最近失分 '+row.last_wrong_date+' · '+(row.content||''));$('#rows').append(l)
+ const ref=el('a',row.qid);ref.href='/library?q='+row.qid;ref.target='_blank';l.append(c,' ',ref,' · 最近失分 '+row.last_wrong_date+' · '+(row.content||''));$('#rows').append(l)
  }
  if(!r.items.length)$('#count').textContent='没有历史错题';else count()
 }
@@ -58,5 +58,5 @@ $('#send').onclick=async()=>{
  if(token!==generation)return
  const ordered=dates.filter(([q])=>chosen.has(q))
  if(!ordered.length||ordered.length!==chosen.size){warn.textContent='错题列表已变动，请重新选择';return}
- sessionStorage.setItem('import',JSON.stringify({mistakes:ordered,sid:active}));location.href='/group'
+ sessionStorage.setItem('import',JSON.stringify({mistakes:ordered,sid:active}));location.href='/group?from=wrong'
 }

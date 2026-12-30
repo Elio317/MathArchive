@@ -49,8 +49,11 @@ CATALOG = {
 }
 
 
+_ALL_ROWS=object()
+
 class Session(Assets):
-    def __init__(self,stack,students,trace):
+    def __init__(self,stack,students,trace,data_only=False):
+        self._data_only=data_only
         self._students=students
         self._trace=trace
         self.connect(stack)
@@ -64,7 +67,19 @@ class Session(Assets):
         rows=self._rows(*args)
         return rows[0] if rows else None
 
+    @guarded
+    def question_count(self):
+        return self._one('select count(*) as n from question')['n']
+
+    def collect(self,fn,*args,**kwargs):
+        # Only the non-student directories and the small search projection.
+        if fn not in (self.catalog,self.search,self.paper,self.lecture):
+            raise ValueError('此接口必须按页读取')
+        return fn(*args,limit=_ALL_ROWS,offset=0,**kwargs)['items']
+
     def _page(self,query,params,limit,offset):
+        if limit is _ALL_ROWS:
+            return {'items':self._rows(query,params),'next':None}
         if type(limit)!=int or not 1<=limit<=100 or type(offset)!=int or not 0<=offset<2**63:
             raise ValueError('limit 取 1 至 100，offset 为非负整数')
         rows=self._rows(query+' limit ? offset ?',(*params,limit+1,offset))
@@ -318,9 +333,9 @@ class Session(Assets):
 
 
 @contextmanager
-def session(*,students=False,_trace=None):
+def session(*,students=False,_trace=None,data_only=False):
     with ExitStack() as stack:
-        yield Session(stack,students is True,_trace)
+        yield Session(stack,students is True,_trace,data_only)
 
 
 

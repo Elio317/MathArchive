@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>烤鸡市mj中学</title>
+<title>烤鸡市mj中学 · 题库网页 · 自由组卷</title>
 <style>
 * {
 box-sizing: border-box;
@@ -167,14 +167,14 @@ text-align: center;
 100% { transform: rotate(360deg); }
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="/static/navigation.css"></head>
+<body class="kj-old" style="--kj-width:800px"><script src="/static/navigation.js"></script>
 <div class="container">
 <h1>请输入试卷ID(如 G20260202 等)<br>或题号序列(如 025548,012611,014823 等)</h1>
 <form id="mainForm" method="POST">
 <div class="form-group">
-<label for="pid">ID:</label>
-<input type="text" id="pid" name="pid" autocomplete="off" required>
+<label for="pid">讲义编号或题号序列</label>
+<input type="text" id="pid" placeholder="例如 G20260202 或 025548,012611,014823" name="pid" autocomplete="off" required>
 </div>
 
 <div class="form-group">

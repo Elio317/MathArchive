@@ -56,3 +56,38 @@
 \AddToHook{enddocument/afterlastpage}{%
   \if@filesw\immediate\write\@auxout{\string\gdef\string\KJtotal{\number\value{page}}}\fi}
 \makeatother
+
+% Internal builds alone have verified all filenames. Exported TeX uses stock graphicx.
+\makeatletter
+\def\KJdriverPatch{%
+% For the bundled XeTeX driver the measured PDF box is already the exact
+% unscaled object. Reuse it for this inclusion, retaining graphicx trim/clip.
+\newbox\KJreadbox
+\def\Gread@pdf##1{%
+  \let\Gin@decode\@empty\Gin@interpolatefalse
+  \setbox\KJreadbox=\hbox{%
+    \XeTeXpdffile"\Gin@base\Gin@ext"\GPT@space
+    \ifx\Gin@page\@empty\else page \Gin@page\fi
+    \ifx\Gin@pagebox\@empty\else\expandafter\Gread@@xetex@box\Gin@pagebox\fi}%
+  \def\Gin@llx{0}\let\Gin@lly\Gin@llx
+  \Gin@defaultbp\Gin@urx{\wd\KJreadbox}%
+  \Gin@defaultbp\Gin@ury{\ht\KJreadbox}%
+  \def\XeTeXpdffile####1\ifGPT@viewport{\copy\KJreadbox\ifGPT@viewport}%
+}
+}
+\makeatother
+\ifdefined\KJdirect
+% The job supplies explicit generated asset paths. No extension / .bb search.
+\makeatletter
+\let\Gread@@xetex\Gread@@xetex@aux
+\def\Ginclude@graphics#1{\begingroup
+  \filename@parse{#1}%
+  \edef\Gin@base{\filename@area\filename@base}%
+  \edef\Gin@ext{.\filename@ext}%
+  \expandafter\expandafter\expandafter\Gin@setfile
+    \csname Gin@rule@\Gin@ext\endcsname{\Gin@base\Gin@ext}%
+  \endgroup}
+\ifdefined\KJcachedPDF\KJdriverPatch
+\fi
+\makeatother
+\fi

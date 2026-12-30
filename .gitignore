@@ -16,3 +16,10 @@ __pycache__/
 本地备份/
 本地导入/**
 !本地导入/使用说明.txt
+/个人数据.sqlite*
+/个人备份/
+/.test-copy
+*.sqlite
+*.sqlite3
+*.db
+*.bak
